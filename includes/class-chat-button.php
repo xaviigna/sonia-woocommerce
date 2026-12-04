@@ -14,7 +14,7 @@ final class ChatButton {
 	}
 
 	public static function settings(): ?array {
-		if ( ! CredentialStore::is_connected() || ! Config::plan_active() ) {
+		if ( ! CredentialStore::is_connected() ) {
 			return null;
 		}
 
@@ -84,7 +84,7 @@ final class ChatButton {
 		$order_id = isset( $wp->query_vars['order-received'] ) ? absint( $wp->query_vars['order-received'] ) : 0;
 		$order    = $order_id ? wc_get_order( $order_id ) : null;
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$key = isset( $_GET['key'] ) ? wc_clean( wp_unslash( $_GET['key'] ) ) : '';
+		$key = isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : '';
 
 		if ( ! $order || '' === $key || ! hash_equals( $order->get_order_key(), $key ) ) {
 			return null;

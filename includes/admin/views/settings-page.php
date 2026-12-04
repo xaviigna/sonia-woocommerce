@@ -6,7 +6,7 @@ use Sonia\WooCommerce\Svg;
 defined( 'ABSPATH' ) || exit;
 
 $sonia_wc_whatsapp = $view['whatsapp'];
-$sonia_wc_button   = $view['plan_active'] && $sonia_wc_whatsapp['enabled'] && null !== $sonia_wc_whatsapp['phone'];
+$sonia_wc_button   = $sonia_wc_whatsapp['enabled'] && null !== $sonia_wc_whatsapp['phone'];
 $sonia_wc_benefits = array(
 	array( 'message', __( 'WhatsApp button', 'sonia-for-woocommerce' ), __( 'Your customers write to you from any product; chats land in your Sonia inbox.', 'sonia-for-woocommerce' ), false ),
 	array( 'package', __( 'Orders and stock in sync', 'sonia-for-woocommerce' ), __( 'See your store orders and products inside Sonia.', 'sonia-for-woocommerce' ), false ),
@@ -119,9 +119,7 @@ $sonia_wc_benefits = array(
 					<div class="sonia-wc__rows-item">
 						<dt><?php esc_html_e( 'WhatsApp button', 'sonia-for-woocommerce' ); ?></dt>
 						<dd>
-							<?php if ( ! $view['plan_active'] ) : ?>
-								<span class="sonia-wc__pill"><?php esc_html_e( 'Inactive — needs a plan', 'sonia-for-woocommerce' ); ?></span>
-							<?php elseif ( $sonia_wc_button ) : ?>
+							<?php if ( $sonia_wc_button ) : ?>
 								<span class="sonia-wc__pill sonia-wc__pill--success"><?php esc_html_e( 'Active', 'sonia-for-woocommerce' ); ?></span>
 							<?php else : ?>
 								<span class="sonia-wc__pill"><?php esc_html_e( 'Inactive', 'sonia-for-woocommerce' ); ?></span>
@@ -130,13 +128,7 @@ $sonia_wc_benefits = array(
 					</div>
 					<div class="sonia-wc__rows-item">
 						<dt><?php esc_html_e( 'Orders and stock in sync', 'sonia-for-woocommerce' ); ?></dt>
-						<dd>
-							<?php if ( $view['plan_active'] ) : ?>
-								<span class="sonia-wc__pill sonia-wc__pill--success"><?php esc_html_e( 'Active', 'sonia-for-woocommerce' ); ?></span>
-							<?php else : ?>
-								<span class="sonia-wc__pill"><?php esc_html_e( 'Inactive — needs a plan', 'sonia-for-woocommerce' ); ?></span>
-							<?php endif; ?>
-						</dd>
+						<dd><span class="sonia-wc__pill sonia-wc__pill--success"><?php esc_html_e( 'Active', 'sonia-for-woocommerce' ); ?></span></dd>
 					</div>
 					<div class="sonia-wc__rows-item">
 						<dt><?php esc_html_e( 'Automatic shipping labels', 'sonia-for-woocommerce' ); ?></dt>
@@ -166,10 +158,7 @@ $sonia_wc_benefits = array(
 
 			<?php if ( ! $view['plan_active'] ) : ?>
 				<section class="sonia-wc__card sonia-wc__plan">
-					<div class="sonia-wc__plan-body">
-						<h3 class="sonia-wc__section-title"><?php esc_html_e( 'Activate a plan in Sonia', 'sonia-for-woocommerce' ); ?></h3>
-						<p class="sonia-wc__plan-text"><?php esc_html_e( 'Your store is connected. The WhatsApp button, order and stock sync and shipping labels turn on with any plan.', 'sonia-for-woocommerce' ); ?></p>
-					</div>
+					<p class="sonia-wc__plan-text"><?php esc_html_e( 'Your Sonia account has no active plan. Store features run on Sonia\'s service and turn on with any plan.', 'sonia-for-woocommerce' ); ?></p>
 					<a class="sonia-wc__button sonia-wc__button--primary" href="<?php echo esc_url( $view['billing_url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See plans', 'sonia-for-woocommerce' ); ?></a>
 				</section>
 			<?php endif; ?>

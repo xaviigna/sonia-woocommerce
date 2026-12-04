@@ -2,7 +2,6 @@
 
 namespace Sonia\WooCommerce\Sync;
 
-use Sonia\WooCommerce\Config;
 use Sonia\WooCommerce\CredentialStore;
 use Sonia\WooCommerce\Options;
 use Sonia\WooCommerce\SoniaClient;
@@ -23,7 +22,7 @@ final class Queue {
 	}
 
 	public static function enabled(): bool {
-		return function_exists( 'as_enqueue_async_action' ) && CredentialStore::is_connected() && Config::plan_active();
+		return function_exists( 'as_enqueue_async_action' ) && CredentialStore::is_connected();
 	}
 
 	public static function push( string $type, array $ref ): void {
@@ -44,7 +43,7 @@ final class Queue {
 	}
 
 	public static function send( $job ): void {
-		if ( ! self::valid( $job ) || ! CredentialStore::is_connected() || ! Config::plan_active() ) {
+		if ( ! self::valid( $job ) || ! CredentialStore::is_connected() ) {
 			return;
 		}
 

@@ -44,10 +44,19 @@ final class Plugin {
 	}
 
 	public static function load_translations(): void {
-		load_plugin_textdomain( SONIA_WC_SLUG, false, dirname( SONIA_WC_BASENAME ) . '/languages' );
+		$locale = determine_locale();
 
-		if ( ! is_textdomain_loaded( SONIA_WC_SLUG ) && 0 === strpos( determine_locale(), 'es_' ) ) {
-			load_textdomain( SONIA_WC_SLUG, SONIA_WC_PATH . 'languages/' . SONIA_WC_SLUG . '-es_ES.mo' );
+		if ( is_readable( WP_LANG_DIR . '/plugins/' . SONIA_WC_SLUG . '-' . $locale . '.mo' ) ) {
+			return;
+		}
+
+		$bundled = SONIA_WC_PATH . 'languages/' . SONIA_WC_SLUG . '-' . $locale . '.mo';
+		if ( ! is_readable( $bundled ) && 0 === strpos( $locale, 'es_' ) ) {
+			$bundled = SONIA_WC_PATH . 'languages/' . SONIA_WC_SLUG . '-es_ES.mo';
+		}
+
+		if ( is_readable( $bundled ) ) {
+			load_textdomain( SONIA_WC_SLUG, $bundled, $locale );
 		}
 	}
 

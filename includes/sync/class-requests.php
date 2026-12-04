@@ -357,8 +357,8 @@ final class Requests {
 				'type'       => 'shop_order',
 				'status'     => array_keys( wc_get_order_statuses() ),
 				'limit'      => 1,
-				'meta_key'   => '_sonia_order_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
-				'meta_value' => $sonia_id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_value
+				'meta_key'   => '_sonia_order_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value' => $sonia_id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 			)
 		);
 		if ( $existing && $existing[0] instanceof WC_Order ) {

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T19:30:45+00:00\n"
-"Project-Id-Version: Sonia for WooCommerce 0.2.0\n"
+"POT-Creation-Date: 2026-12-04T20:49:13+00:00\n"
+"Project-Id-Version: Sonia for WooCommerce 0.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sonia-for-woocommerce\n"
 "X-Domain: sonia-for-woocommerce\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -84,7 +84,7 @@ msgstr ""
 
 #: includes/admin/views/settings-page.php:11
 #: includes/admin/views/settings-page.php:120
-#: includes/admin/views/settings-page.php:208
+#: includes/admin/views/settings-page.php:197
 msgid "WhatsApp button"
 msgstr ""
 
@@ -93,7 +93,7 @@ msgid "Your customers write to you from any product; chats land in your Sonia in
 msgstr ""
 
 #: includes/admin/views/settings-page.php:12
-#: includes/admin/views/settings-page.php:132
+#: includes/admin/views/settings-page.php:130
 msgid "Orders and stock in sync"
 msgstr ""
 
@@ -102,7 +102,7 @@ msgid "See your store orders and products inside Sonia."
 msgstr ""
 
 #: includes/admin/views/settings-page.php:13
-#: includes/admin/views/settings-page.php:142
+#: includes/admin/views/settings-page.php:134
 msgid "Automatic shipping labels"
 msgstr ""
 
@@ -168,117 +168,108 @@ msgid "Store"
 msgstr ""
 
 #: includes/admin/views/settings-page.php:123
-#: includes/admin/views/settings-page.php:137
-msgid "Inactive — needs a plan"
-msgstr ""
-
-#: includes/admin/views/settings-page.php:125
-#: includes/admin/views/settings-page.php:135
+#: includes/admin/views/settings-page.php:131
 msgid "Active"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:127
+#: includes/admin/views/settings-page.php:125
 msgid "Inactive"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:143
+#: includes/admin/views/settings-page.php:135
 msgid "Set up in Sonia"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:147
+#: includes/admin/views/settings-page.php:139
 msgid "Connected since"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:157
+#: includes/admin/views/settings-page.php:149
 msgid "Test connection"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:159
+#: includes/admin/views/settings-page.php:151
 msgid "Disconnect this store from Sonia?"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:162
+#: includes/admin/views/settings-page.php:154
 msgid "Disconnect"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:170
-msgid "Activate a plan in Sonia"
+#: includes/admin/views/settings-page.php:161
+msgid "Your Sonia account has no active plan. Store features run on Sonia's service and turn on with any plan."
 msgstr ""
 
-#: includes/admin/views/settings-page.php:171
-msgid "Your store is connected. The WhatsApp button, order and stock sync and shipping labels turn on with any plan."
-msgstr ""
-
-#: includes/admin/views/settings-page.php:173
+#: includes/admin/views/settings-page.php:162
 msgid "See plans"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:180
+#: includes/admin/views/settings-page.php:169
 msgid "Updates that did not reach Sonia"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:181
+#: includes/admin/views/settings-page.php:170
 msgid "Sonia rejected these updates or could not be reached after several tries."
 msgstr ""
 
-#: includes/admin/views/settings-page.php:192
+#: includes/admin/views/settings-page.php:181
 msgid "No answer"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:198
+#: includes/admin/views/settings-page.php:187
 msgid "Retry"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:211
+#: includes/admin/views/settings-page.php:200
 msgid "Number"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:215
+#: includes/admin/views/settings-page.php:204
 msgid "Position"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:216
+#: includes/admin/views/settings-page.php:205
 msgid "Bottom left"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:216
+#: includes/admin/views/settings-page.php:205
 msgid "Bottom right"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:219
+#: includes/admin/views/settings-page.php:208
 msgid "Colour"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:223
+#: includes/admin/views/settings-page.php:212
 msgid "Greeting"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:227
+#: includes/admin/views/settings-page.php:216
 msgid "Product pages"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:228
+#: includes/admin/views/settings-page.php:217
 msgid "Mentions the product"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:228
-#: includes/admin/views/settings-page.php:232
+#: includes/admin/views/settings-page.php:217
+#: includes/admin/views/settings-page.php:221
 msgid "Uses the greeting"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:231
+#: includes/admin/views/settings-page.php:220
 msgid "Order received page"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:232
+#: includes/admin/views/settings-page.php:221
 msgid "Mentions the order number"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:239
+#: includes/admin/views/settings-page.php:228
 msgid "Set up from Sonia."
 msgstr ""
 
-#: includes/admin/views/settings-page.php:240
+#: includes/admin/views/settings-page.php:229
 msgid "Open Integrations in Sonia"
 msgstr ""
 
@@ -316,14 +307,14 @@ msgstr ""
 msgid "Hi, I am writing about my order #%s"
 msgstr ""
 
-#: includes/class-plugin.php:61
+#: includes/class-plugin.php:70
 msgid "Sonia for WooCommerce needs WooCommerce to be installed and active."
 msgstr ""
 
 #: includes/class-tracking.php:52
 #: includes/class-tracking.php:76
 #: includes/class-tracking.php:96
-#: includes/sync/class-requests.php:386
+#: includes/sync/class-requests.php:414
 msgid "Shipping"
 msgstr ""
 
@@ -353,14 +344,14 @@ msgstr ""
 msgid "Track it here: %s"
 msgstr ""
 
-#: includes/sync/class-requests.php:198
+#: includes/sync/class-requests.php:209
 msgid "Status updated from Sonia."
 msgstr ""
 
-#: includes/sync/class-requests.php:404
+#: includes/sync/class-requests.php:432
 msgid "Order created from Sonia."
 msgstr ""
 
-#: includes/sync/class-requests.php:420
+#: includes/sync/class-requests.php:448
 msgid "Cancelled from Sonia."
 msgstr ""

@@ -559,3 +559,9 @@
 		min-height: 44px;
 	}
 }
+
+.sonia-wc__plan .sonia-wc__plan-text {
+	margin: 0;
+	color: var(--sonia-text);
+	font-size: 14px;
+}
