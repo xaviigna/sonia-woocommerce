@@ -1,0 +1,39 @@
+# Sonia for WooCommerce
+
+WordPress plugin that links a WooCommerce store to a [Sonia](https://soniapp.com) team and shows a WhatsApp chat button set up from Sonia.
+
+- Requires WordPress 6.0+, PHP 7.4+, WooCommerce 7.0+.
+- Declares HPOS and cart/checkout blocks compatibility.
+- Wire protocol: signed JSON in both directions (`X-Sonia-Connection`, `X-Sonia-Signature: t=<unix>,v1=<hex HMAC-SHA256>`), 300 s window.
+
+## REST routes
+
+| Route | Signed with | Purpose |
+|---|---|---|
+| `POST /wp-json/sonia/v1/connect` | one-time `state` | Sonia hands over `connection_id`, `secret`, `team_name`, `api_url` |
+| `POST /wp-json/sonia/v1/event` | connection secret | `config.updated`, `disconnect` |
+
+## Development
+
+```sh
+php tests/signature-test.php
+bin/build.sh
+```
+
+`bin/build.sh` writes two zips to `dist/`:
+
+- `sonia-for-woocommerce.zip`: GitHub build with the self-updater. Attach it to a GitHub release named after the version tag (`v0.1.0`).
+- `sonia-for-woocommerce-wporg.zip`: WordPress.org build without `includes/class-update-checker.php`.
+
+Point a dev site at another Sonia app by adding `define( 'SONIA_WC_APP_URL', 'http://localhost:3000' );` to `wp-config.php`.
+
+Translations live in `languages/`. Regenerate with:
+
+```sh
+wp i18n make-pot . languages/sonia-for-woocommerce.pot --slug=sonia-for-woocommerce --exclude=bin,tests,dist
+msgfmt -o languages/sonia-for-woocommerce-es_ES.mo languages/sonia-for-woocommerce-es_ES.po
+```
+
+## License
+
+GPLv2 or later.

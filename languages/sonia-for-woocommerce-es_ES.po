@@ -1,0 +1,218 @@
+# Copyright (C) 2026 Sonia
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Spanish\n"
+"Language: es_ES\n"
+"Last-Translator: Sonia\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-04 00:00+0000\n"
+"POT-Creation-Date: 2026-12-04T18:15:13+00:00\n"
+"Project-Id-Version: Sonia for WooCommerce 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sonia-for-woocommerce\n"
+"X-Domain: sonia-for-woocommerce\n"
+"X-Generator: WP-CLI 3.0.1\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: sonia-for-woocommerce.php:3
+msgid "Sonia for WooCommerce"
+msgstr "Sonia para WooCommerce"
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: sonia-for-woocommerce.php:4
+#: sonia-for-woocommerce.php:11
+msgid "https://soniapp.com"
+msgstr "https://soniapp.com"
+
+#. Description of the plugin
+#: sonia-for-woocommerce.php:5
+msgid "Connects your WooCommerce store to Sonia, the WhatsApp and Instagram inbox for online stores, and adds a WhatsApp chat button to your store."
+msgstr "Conecta tu tienda WooCommerce con Sonia, la bandeja de WhatsApp e Instagram para tiendas en línea, y agrega un botón de chat de WhatsApp a tu tienda."
+
+#. Author of the plugin
+#: sonia-for-woocommerce.php:10
+#: includes/admin/class-settings-page.php:29
+#: includes/admin/class-settings-page.php:30
+#: includes/admin/views/settings-page.php:11
+#: includes/admin/views/settings-page.php:16
+msgid "Sonia"
+msgstr "Sonia"
+
+#: includes/admin/class-actions.php:77
+msgid "You do not have permission to do this."
+msgstr "No tienes permiso para hacer esto."
+
+#: includes/admin/class-settings-page.php:50
+msgid "Settings"
+msgstr "Ajustes"
+
+#: includes/admin/class-settings-page.php:58
+msgid "You do not have permission to access this page."
+msgstr "No tienes permiso para ver esta página."
+
+#: includes/admin/class-settings-page.php:81
+msgid "The connection with Sonia works."
+msgstr "La conexión con Sonia funciona."
+
+#: includes/admin/class-settings-page.php:82
+msgid "Sonia did not answer. Check that your store can reach soniapp.com and try again."
+msgstr "Sonia no respondió. Revisa que tu tienda pueda llegar a soniapp.com e inténtalo de nuevo."
+
+#: includes/admin/class-settings-page.php:83
+msgid "Your store was disconnected from Sonia."
+msgstr "Tu tienda se desconectó de Sonia."
+
+#: includes/admin/class-settings-page.php:84
+msgid "Your store was disconnected here, but Sonia could not be reached. You can also remove the store from Integrations in Sonia."
+msgstr "Tu tienda se desconectó aquí, pero no pudimos contactar a Sonia. También puedes quitar la tienda desde Integraciones en Sonia."
+
+#: includes/admin/class-settings-page.php:85
+msgid "Your store is not connected to Sonia."
+msgstr "Tu tienda no está conectada a Sonia."
+
+#: includes/admin/views/settings-page.php:17
+msgid "Answer your customers on WhatsApp and Instagram, with your store at hand."
+msgstr "Atiende a tus clientes por WhatsApp e Instagram, con tu tienda a la mano."
+
+#: includes/admin/views/settings-page.php:29
+msgid "Connect your store"
+msgstr "Conecta tu tienda"
+
+#: includes/admin/views/settings-page.php:30
+msgid "Link this store to your Sonia team. You will sign in to Sonia and confirm the connection; then you come back here."
+msgstr "Vincula esta tienda con tu equipo de Sonia. Vas a iniciar sesión en Sonia, confirmar la conexión y luego regresas aquí."
+
+#: includes/admin/views/settings-page.php:34
+msgid "Connect to Sonia"
+msgstr "Conectar con Sonia"
+
+#: includes/admin/views/settings-page.php:37
+msgid "Do not have an account yet?"
+msgstr "¿Todavía no tienes cuenta?"
+
+#: includes/admin/views/settings-page.php:38
+msgid "Create one at soniapp.com"
+msgstr "Créala en soniapp.com"
+
+#: includes/admin/views/settings-page.php:44
+msgid "Connection"
+msgstr "Conexión"
+
+#: includes/admin/views/settings-page.php:45
+msgid "Connected"
+msgstr "Conectada"
+
+#: includes/admin/views/settings-page.php:48
+msgid "Sonia team"
+msgstr "Equipo en Sonia"
+
+#: includes/admin/views/settings-page.php:50
+msgid "Store"
+msgstr "Tienda"
+
+#: includes/admin/views/settings-page.php:53
+msgid "Connected on"
+msgstr "Conectada desde"
+
+#: includes/admin/views/settings-page.php:61
+msgid "Test connection"
+msgstr "Probar conexión"
+
+#: includes/admin/views/settings-page.php:63
+msgid "Disconnect this store from Sonia?"
+msgstr "¿Desconectar esta tienda de Sonia?"
+
+#: includes/admin/views/settings-page.php:66
+msgid "Disconnect"
+msgstr "Desconectar"
+
+#: includes/admin/views/settings-page.php:73
+msgid "WhatsApp button"
+msgstr "Botón de WhatsApp"
+
+#: includes/admin/views/settings-page.php:75
+msgid "Active"
+msgstr "Activo"
+
+#: includes/admin/views/settings-page.php:77
+msgid "Off"
+msgstr "Apagado"
+
+#: includes/admin/views/settings-page.php:82
+msgid "Number"
+msgstr "Número"
+
+#: includes/admin/views/settings-page.php:84
+msgid "Position"
+msgstr "Posición"
+
+#: includes/admin/views/settings-page.php:85
+msgid "Bottom left"
+msgstr "Abajo a la izquierda"
+
+#: includes/admin/views/settings-page.php:85
+msgid "Bottom right"
+msgstr "Abajo a la derecha"
+
+#: includes/admin/views/settings-page.php:86
+msgid "Colour"
+msgstr "Color"
+
+#: includes/admin/views/settings-page.php:88
+msgid "Greeting"
+msgstr "Saludo"
+
+#: includes/admin/views/settings-page.php:90
+msgid "Product pages"
+msgstr "Páginas de producto"
+
+#: includes/admin/views/settings-page.php:91
+msgid "Mentions the product"
+msgstr "Menciona el producto"
+
+#: includes/admin/views/settings-page.php:91
+#: includes/admin/views/settings-page.php:93
+msgid "Uses the greeting"
+msgstr "Usa el saludo"
+
+#: includes/admin/views/settings-page.php:92
+msgid "Order received page"
+msgstr "Página de pedido recibido"
+
+#: includes/admin/views/settings-page.php:93
+msgid "Mentions the order number"
+msgstr "Menciona el número de pedido"
+
+#: includes/admin/views/settings-page.php:96
+msgid "Show a WhatsApp chat button on your store so customers can write to you in one tap."
+msgstr "Muestra un botón de chat de WhatsApp en tu tienda para que tus clientes te escriban con un toque."
+
+#: includes/admin/views/settings-page.php:99
+msgid "Set up from Sonia."
+msgstr "Se configura desde Sonia."
+
+#: includes/admin/views/settings-page.php:100
+msgid "Open Integrations in Sonia"
+msgstr "Abrir Integraciones en Sonia"
+
+#: includes/class-chat-button.php:53
+msgid "Chat with us on WhatsApp"
+msgstr "Escríbenos por WhatsApp"
+
+#: includes/class-chat-button.php:63
+#, php-format
+msgid "Hi, I am interested in %s"
+msgstr "Hola, me interesa %s"
+
+#: includes/class-chat-button.php:71
+#, php-format
+msgid "Hi, I am writing about my order #%s"
+msgstr "Hola, escribo sobre mi pedido #%s"
+
+#: includes/class-plugin.php:51
+msgid "Sonia for WooCommerce needs WooCommerce to be installed and active."
+msgstr "Sonia para WooCommerce necesita que WooCommerce esté instalado y activo."

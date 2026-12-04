@@ -1,0 +1,54 @@
+<?php
+
+namespace Sonia\WooCommerce;
+
+use Sonia\WooCommerce\Admin\Actions;
+use Sonia\WooCommerce\Admin\SettingsPage;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Plugin {
+
+	public static function boot(): void {
+		if ( class_exists( UpdateChecker::class, false ) ) {
+			( new UpdateChecker() )->register();
+		}
+
+		add_action( 'init', array( self::class, 'load_translations' ) );
+
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			add_action( 'admin_notices', array( self::class, 'missing_woocommerce_notice' ) );
+			return;
+		}
+
+		add_action( 'init', array( Lifecycle::class, 'schedule' ) );
+		add_action( Options::CRON_HOOK, array( Lifecycle::class, 'run_daily_refresh' ) );
+		add_action( 'rest_api_init', array( RestController::class, 'register' ) );
+
+		if ( is_admin() ) {
+			SettingsPage::register();
+			Actions::register();
+		} else {
+			ChatButton::register();
+		}
+	}
+
+	public static function load_translations(): void {
+		load_plugin_textdomain( SONIA_WC_SLUG, false, dirname( SONIA_WC_BASENAME ) . '/languages' );
+
+		if ( ! is_textdomain_loaded( SONIA_WC_SLUG ) && 0 === strpos( determine_locale(), 'es_' ) ) {
+			load_textdomain( SONIA_WC_SLUG, SONIA_WC_PATH . 'languages/' . SONIA_WC_SLUG . '-es_ES.mo' );
+		}
+	}
+
+	public static function missing_woocommerce_notice(): void {
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+
+		printf(
+			'<div class="notice notice-error"><p>%s</p></div>',
+			esc_html__( 'Sonia for WooCommerce needs WooCommerce to be installed and active.', 'sonia-for-woocommerce' )
+		);
+	}
+}
