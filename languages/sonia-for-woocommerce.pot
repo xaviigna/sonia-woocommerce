@@ -19,7 +19,6 @@ msgstr ""
 msgid "Sonia for WooCommerce"
 msgstr ""
 
-#. Plugin URI of the plugin
 #. Author URI of the plugin
 #: sonia-for-woocommerce.php:4
 #: sonia-for-woocommerce.php:11
