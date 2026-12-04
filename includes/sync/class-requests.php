@@ -418,6 +418,8 @@ final class Requests {
 		}
 
 		$order->update_meta_data( '_sonia_order_id', $sonia_id );
+		$order->update_meta_data( '_wc_order_attribution_source_type', 'utm' );
+		$order->update_meta_data( '_wc_order_attribution_utm_source', 'Sonia' );
 		$order->calculate_totals( false );
 		$order->save();
 

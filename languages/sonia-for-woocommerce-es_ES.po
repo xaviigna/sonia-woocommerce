@@ -2,10 +2,10 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sonia for WooCommerce 0.2.1\n"
+"Project-Id-Version: Sonia for WooCommerce 0.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sonia-for-"
 "woocommerce\n"
-"POT-Creation-Date: 2026-12-04T20:49:13+00:00\n"
+"POT-Creation-Date: 2026-12-04T21:02:18+00:00\n"
 "PO-Revision-Date: 2026-12-04 00:00+0000\n"
 "Last-Translator: Sonia\n"
 "Language-Team: Spanish\n"
@@ -22,13 +22,8 @@ msgstr ""
 msgid "Sonia for WooCommerce"
 msgstr "Sonia para WooCommerce"
 
-#. Author URI of the plugin
-#: sonia-for-woocommerce.php:10
-msgid "https://soniapp.com"
-msgstr "https://soniapp.com"
-
 #. Description of the plugin
-#: sonia-for-woocommerce.php:5
+#: sonia-for-woocommerce.php:4
 msgid ""
 "Connects your WooCommerce store to Sonia, the WhatsApp and Instagram inbox "
 "for online stores, and adds a WhatsApp chat button to your store."
@@ -37,7 +32,7 @@ msgstr ""
 "para tiendas en línea, y agrega un botón de chat de WhatsApp a tu tienda."
 
 #. Author of the plugin
-#: sonia-for-woocommerce.php:10 includes/admin/class-settings-page.php:30
+#: sonia-for-woocommerce.php:9 includes/admin/class-settings-page.php:30
 #: includes/admin/class-settings-page.php:31
 #: includes/admin/views/settings-page.php:18
 #: includes/admin/views/settings-page.php:23
@@ -45,6 +40,11 @@ msgstr ""
 #: includes/admin/views/settings-page.php:95
 msgid "Sonia"
 msgstr "Sonia"
+
+#. Author URI of the plugin
+#: sonia-for-woocommerce.php:10
+msgid "https://soniapp.com"
+msgstr "https://soniapp.com"
 
 #: includes/admin/class-actions.php:121
 msgid "You do not have permission to do this."
@@ -375,10 +375,10 @@ msgstr "Rastréalo aquí: %s"
 msgid "Status updated from Sonia."
 msgstr "Estado actualizado desde Sonia."
 
-#: includes/sync/class-requests.php:432
+#: includes/sync/class-requests.php:434
 msgid "Order created from Sonia."
 msgstr "Pedido creado desde Sonia."
 
-#: includes/sync/class-requests.php:448
+#: includes/sync/class-requests.php:450
 msgid "Cancelled from Sonia."
 msgstr "Cancelado desde Sonia."

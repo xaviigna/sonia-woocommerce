@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T20:49:13+00:00\n"
-"Project-Id-Version: Sonia for WooCommerce 0.2.1\n"
+"POT-Creation-Date: 2026-12-04T21:02:18+00:00\n"
+"Project-Id-Version: Sonia for WooCommerce 0.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sonia-for-woocommerce\n"
 "X-Domain: sonia-for-woocommerce\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -19,19 +19,13 @@ msgstr ""
 msgid "Sonia for WooCommerce"
 msgstr ""
 
-#. Author URI of the plugin
-#: sonia-for-woocommerce.php:4
-#: sonia-for-woocommerce.php:11
-msgid "https://soniapp.com"
-msgstr ""
-
 #. Description of the plugin
-#: sonia-for-woocommerce.php:5
+#: sonia-for-woocommerce.php:4
 msgid "Connects your WooCommerce store to Sonia, the WhatsApp and Instagram inbox for online stores, and adds a WhatsApp chat button to your store."
 msgstr ""
 
 #. Author of the plugin
-#: sonia-for-woocommerce.php:10
+#: sonia-for-woocommerce.php:9
 #: includes/admin/class-settings-page.php:30
 #: includes/admin/class-settings-page.php:31
 #: includes/admin/views/settings-page.php:18
@@ -39,6 +33,11 @@ msgstr ""
 #: includes/admin/views/settings-page.php:47
 #: includes/admin/views/settings-page.php:95
 msgid "Sonia"
+msgstr ""
+
+#. Author URI of the plugin
+#: sonia-for-woocommerce.php:10
+msgid "https://soniapp.com"
 msgstr ""
 
 #: includes/admin/class-actions.php:121
@@ -347,10 +346,10 @@ msgstr ""
 msgid "Status updated from Sonia."
 msgstr ""
 
-#: includes/sync/class-requests.php:432
+#: includes/sync/class-requests.php:434
 msgid "Order created from Sonia."
 msgstr ""
 
-#: includes/sync/class-requests.php:448
+#: includes/sync/class-requests.php:450
 msgid "Cancelled from Sonia."
 msgstr ""

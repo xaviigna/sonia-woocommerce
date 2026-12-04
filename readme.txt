@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, chat, instagram, inbox
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.1
+Stable tag: 0.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,9 @@ From Integrations in Sonia. Changes reach your store right away.
 Go to WooCommerce > Sonia and click "Disconnect". Your store forgets the connection even if Sonia cannot be reached.
 
 == Changelog ==
+
+= 0.2.2 =
+* Orders created from Sonia show "Sonia" as their origin in the WooCommerce orders list.
 
 = 0.2.1 =
 * The WhatsApp button and the sync follow the settings sent by Sonia; the plugin no longer checks the plan itself.
