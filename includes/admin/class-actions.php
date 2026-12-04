@@ -13,11 +13,13 @@ final class Actions {
 	const CONNECT    = 'sonia_wc_connect';
 	const TEST       = 'sonia_wc_test';
 	const DISCONNECT = 'sonia_wc_disconnect';
+	const STATUS     = 'sonia_wc_status';
 
 	public static function register(): void {
 		add_action( 'admin_post_' . self::CONNECT, array( self::class, 'connect' ) );
 		add_action( 'admin_post_' . self::TEST, array( self::class, 'test' ) );
 		add_action( 'admin_post_' . self::DISCONNECT, array( self::class, 'disconnect' ) );
+		add_action( 'wp_ajax_' . self::STATUS, array( self::class, 'status' ) );
 		add_filter( 'allowed_redirect_hosts', array( self::class, 'allow_sonia_host' ) );
 	}
 
@@ -30,19 +32,48 @@ final class Actions {
 		return $hosts;
 	}
 
+	public static function popup_url(): string {
+		return add_query_arg(
+			array(
+				'action'   => self::CONNECT,
+				'_wpnonce' => wp_create_nonce( self::CONNECT ),
+			),
+			admin_url( 'admin-post.php' )
+		);
+	}
+
 	public static function connect(): void {
 		self::guard( self::CONNECT );
 
 		$query = array(
-			'woocommerce_connect' => '1',
-			'site'                => home_url(),
-			'callback'            => RestController::connect_url(),
-			'state'               => CredentialStore::create_state(),
-			'return'              => SettingsPage::url(),
+			'site'     => home_url(),
+			'callback' => RestController::connect_url(),
+			'state'    => CredentialStore::create_state(),
+			'return'   => SettingsPage::url(),
+			'name'     => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 		);
 
-		wp_safe_redirect( SONIA_WC_APP . '/integrations?' . http_build_query( $query, '', '&', PHP_QUERY_RFC3986 ) );
+		wp_safe_redirect( SONIA_WC_APP . '/connect/woocommerce?' . http_build_query( $query, '', '&', PHP_QUERY_RFC3986 ) );
 		exit;
+	}
+
+	public static function status(): void {
+		if ( ! current_user_can( SettingsPage::CAPABILITY ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
+		if ( false === check_ajax_referer( self::STATUS, 'nonce', false ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
+		$connected = CredentialStore::is_connected();
+
+		wp_send_json_success(
+			array(
+				'connected' => $connected,
+				'team_name' => $connected ? CredentialStore::team_name() : '',
+			)
+		);
 	}
 
 	public static function test(): void {

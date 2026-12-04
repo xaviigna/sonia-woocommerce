@@ -25,14 +25,28 @@ $sonia_wc_button   = $sonia_wc_whatsapp['enabled'] && null !== $sonia_wc_whatsap
 	<?php endif; ?>
 
 	<?php if ( ! $view['connected'] ) : ?>
-		<section class="sonia-wc__card">
-			<h2 class="sonia-wc__title"><?php esc_html_e( 'Connect your store', 'sonia-for-woocommerce' ); ?></h2>
-			<p class="sonia-wc__text"><?php esc_html_e( 'Link this store to your Sonia team. You will sign in to Sonia and confirm the connection; then you come back here.', 'sonia-for-woocommerce' ); ?></p>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<section
+			class="sonia-wc__card sonia-wc__connect"
+			data-sonia-connect
+			data-popup-url="<?php echo esc_url( Actions::popup_url() ); ?>"
+			data-ajax-url="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>"
+			data-status-action="<?php echo esc_attr( Actions::STATUS ); ?>"
+			data-status-nonce="<?php echo esc_attr( wp_create_nonce( Actions::STATUS ) ); ?>"
+			data-app-origin="<?php echo esc_attr( $view['app_origin'] ); ?>"
+			data-waiting-text="<?php esc_attr_e( 'Finish connecting in the Sonia window…', 'sonia-for-woocommerce' ); ?>"
+			data-connected-text="<?php esc_attr_e( 'Connected ✓', 'sonia-for-woocommerce' ); ?>"
+		>
+			<div class="sonia-wc__connect-icon" aria-hidden="true">
+				<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+			</div>
+			<h2 class="sonia-wc__hero-title"><?php esc_html_e( 'Connect your store', 'sonia-for-woocommerce' ); ?></h2>
+			<p class="sonia-wc__text"><?php esc_html_e( 'Link this store to your Sonia team. A Sonia window opens, you pick your team and confirm, and this page updates on its own.', 'sonia-for-woocommerce' ); ?></p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="sonia-wc__connect-form">
 				<input type="hidden" name="action" value="<?php echo esc_attr( Actions::CONNECT ); ?>">
 				<?php wp_nonce_field( Actions::CONNECT ); ?>
-				<button type="submit" class="sonia-wc__button sonia-wc__button--primary"><?php esc_html_e( 'Connect to Sonia', 'sonia-for-woocommerce' ); ?></button>
+				<button type="submit" class="sonia-wc__button sonia-wc__button--primary sonia-wc__button--large" data-sonia-connect-button><?php esc_html_e( 'Connect to Sonia', 'sonia-for-woocommerce' ); ?></button>
 			</form>
+			<p class="sonia-wc__live" data-sonia-connect-status role="status" aria-live="polite"></p>
 			<p class="sonia-wc__fineprint">
 				<?php esc_html_e( 'Do not have an account yet?', 'sonia-for-woocommerce' ); ?>
 				<a href="https://soniapp.com" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Create one at soniapp.com', 'sonia-for-woocommerce' ); ?></a>
@@ -40,15 +54,33 @@ $sonia_wc_button   = $sonia_wc_whatsapp['enabled'] && null !== $sonia_wc_whatsap
 		</section>
 	<?php else : ?>
 		<section class="sonia-wc__card">
-			<div class="sonia-wc__row">
-				<h2 class="sonia-wc__title"><?php esc_html_e( 'Connection', 'sonia-for-woocommerce' ); ?></h2>
-				<span class="sonia-wc__badge sonia-wc__badge--on"><?php esc_html_e( 'Connected', 'sonia-for-woocommerce' ); ?></span>
+			<div class="sonia-wc__success">
+				<span class="sonia-wc__check" aria-hidden="true">
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+				</span>
+				<div>
+					<h2 class="sonia-wc__hero-title">
+						<?php
+						echo esc_html(
+							'' !== $view['team_name']
+								// phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
+								? sprintf( __( 'Connected to %s', 'sonia-for-woocommerce' ), $view['team_name'] )
+								: __( 'Connected to Sonia', 'sonia-for-woocommerce' )
+						);
+						?>
+					</h2>
+					<p class="sonia-wc__text"><?php echo esc_html( '' !== $view['site_host'] ? $view['site_host'] : $view['site'] ); ?></p>
+				</div>
 			</div>
 			<dl class="sonia-wc__list">
-				<dt><?php esc_html_e( 'Sonia team', 'sonia-for-woocommerce' ); ?></dt>
-				<dd><?php echo esc_html( '' !== $view['team_name'] ? $view['team_name'] : '—' ); ?></dd>
-				<dt><?php esc_html_e( 'Store', 'sonia-for-woocommerce' ); ?></dt>
-				<dd><?php echo esc_html( $view['site'] ); ?></dd>
+				<dt><?php esc_html_e( 'WhatsApp button', 'sonia-for-woocommerce' ); ?></dt>
+				<dd>
+					<?php if ( $sonia_wc_button ) : ?>
+						<span class="sonia-wc__badge sonia-wc__badge--on"><?php esc_html_e( 'Active', 'sonia-for-woocommerce' ); ?></span>
+					<?php else : ?>
+						<span class="sonia-wc__badge"><?php esc_html_e( 'Inactive', 'sonia-for-woocommerce' ); ?></span>
+					<?php endif; ?>
+				</dd>
 				<?php if ( $view['connected_at'] ) : ?>
 					<dt><?php esc_html_e( 'Connected on', 'sonia-for-woocommerce' ); ?></dt>
 					<dd><?php echo esc_html( wp_date( get_option( 'date_format' ), $view['connected_at'] ) ); ?></dd>
@@ -60,7 +92,7 @@ $sonia_wc_button   = $sonia_wc_whatsapp['enabled'] && null !== $sonia_wc_whatsap
 					<?php wp_nonce_field( Actions::TEST ); ?>
 					<button type="submit" class="sonia-wc__button sonia-wc__button--primary"><?php esc_html_e( 'Test connection', 'sonia-for-woocommerce' ); ?></button>
 				</form>
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return window.confirm('<?php echo esc_js( __( 'Disconnect this store from Sonia?', 'sonia-for-woocommerce' ) ); ?>');">
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-sonia-confirm="<?php esc_attr_e( 'Disconnect this store from Sonia?', 'sonia-for-woocommerce' ); ?>">
 					<input type="hidden" name="action" value="<?php echo esc_attr( Actions::DISCONNECT ); ?>">
 					<?php wp_nonce_field( Actions::DISCONNECT ); ?>
 					<button type="submit" class="sonia-wc__button sonia-wc__button--ghost"><?php esc_html_e( 'Disconnect', 'sonia-for-woocommerce' ); ?></button>
@@ -74,7 +106,7 @@ $sonia_wc_button   = $sonia_wc_whatsapp['enabled'] && null !== $sonia_wc_whatsap
 				<?php if ( $sonia_wc_button ) : ?>
 					<span class="sonia-wc__badge sonia-wc__badge--on"><?php esc_html_e( 'Active', 'sonia-for-woocommerce' ); ?></span>
 				<?php else : ?>
-					<span class="sonia-wc__badge"><?php esc_html_e( 'Off', 'sonia-for-woocommerce' ); ?></span>
+					<span class="sonia-wc__badge"><?php esc_html_e( 'Inactive', 'sonia-for-woocommerce' ); ?></span>
 				<?php endif; ?>
 			</div>
 			<?php if ( $sonia_wc_button ) : ?>

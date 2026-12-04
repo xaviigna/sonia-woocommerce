@@ -28,7 +28,7 @@ Requires WooCommerce 7.0 or newer. Compatible with High-Performance Order Storag
 
 This plugin connects to Sonia (soniapp.com), a service run by Sonia, to link your store to your Sonia team and to read the settings of the WhatsApp button.
 
-* When you click "Connect to Sonia", your browser is sent to app.soniapp.com with your site URL, the address of this plugin's connection endpoint, a one-time code and the address of this settings page.
+* When you click "Connect to Sonia", a window opens on app.soniapp.com with your site URL, site name, the address of this plugin's connection endpoint, a one-time code and the address of this settings page.
 * When you confirm in Sonia, Sonia sends a connection id and a secret to your site. Your site replies with the site name, store currency, WooCommerce version, WordPress version and plugin version.
 * When you test or remove the connection, and once a day to refresh the WhatsApp button settings, your site sends a signed request to Sonia with the type of request only.
 * Later versions will also send orders, products and stock levels so you can see them in Sonia. This version does not.
@@ -45,7 +45,7 @@ The WhatsApp button links to wa.me, run by WhatsApp LLC. Nothing is sent to What
 1. Install and activate WooCommerce.
 2. Install and activate Sonia for WooCommerce.
 3. Go to WooCommerce > Sonia and click "Connect to Sonia".
-4. Sign in to Sonia and confirm the connection.
+4. In the Sonia window, sign in, pick your team and confirm. The settings page updates on its own.
 5. Set up the WhatsApp button from Integrations in Sonia.
 
 == Frequently Asked Questions ==

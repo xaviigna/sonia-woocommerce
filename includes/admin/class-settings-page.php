@@ -42,6 +42,7 @@ final class SettingsPage {
 		}
 
 		wp_enqueue_style( 'sonia-wc-admin', SONIA_WC_URL . 'assets/css/admin.css', array(), SONIA_WC_VERSION );
+		wp_enqueue_script( 'sonia-wc-admin', SONIA_WC_URL . 'assets/js/admin.js', array(), SONIA_WC_VERSION, true );
 	}
 
 	public static function action_links( array $links ): array {
@@ -65,12 +66,23 @@ final class SettingsPage {
 			'team_name'    => CredentialStore::team_name(),
 			'connected_at' => CredentialStore::connected_at(),
 			'site'         => home_url(),
+			'site_host'    => (string) wp_parse_url( home_url(), PHP_URL_HOST ),
+			'app_origin'   => self::app_origin(),
 			'whatsapp'     => Config::whatsapp(),
 			'manage_url'   => SONIA_WC_APP . '/integrations',
 			'notice'       => self::notice(),
 		);
 
 		require SONIA_WC_PATH . 'includes/admin/views/settings-page.php';
+	}
+
+	private static function app_origin(): string {
+		$parts = wp_parse_url( SONIA_WC_APP );
+		if ( ! is_array( $parts ) || empty( $parts['scheme'] ) || empty( $parts['host'] ) ) {
+			return '';
+		}
+
+		return $parts['scheme'] . '://' . $parts['host'] . ( isset( $parts['port'] ) ? ':' . $parts['port'] : '' );
 	}
 
 	private static function notice(): ?array {
