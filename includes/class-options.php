@@ -17,7 +17,10 @@ final class Options {
 	const CONFIG_FETCHED_AT = 'sonia_wc_config_fetched_at';
 	const WPORG_TRANSIENT   = 'sonia_wc_wporg_listed';
 	const RELEASE_TRANSIENT = 'sonia_wc_latest_release';
+	const FAILED_EVENTS     = 'sonia_wc_failed_events';
+	const REQUEST_LOG       = 'sonia_wc_request_log';
 	const CRON_HOOK         = 'sonia_wc_daily_config_refresh';
+	const SEND_HOOK         = 'sonia_wc_send_event';
 
 	public static function all(): array {
 		return array(
@@ -30,6 +33,8 @@ final class Options {
 			self::CONNECT_EXPIRES,
 			self::CONFIG,
 			self::CONFIG_FETCHED_AT,
+			self::FAILED_EVENTS,
+			self::REQUEST_LOG,
 		);
 	}
 
@@ -40,5 +45,8 @@ final class Options {
 		delete_transient( self::WPORG_TRANSIENT );
 		delete_transient( self::RELEASE_TRANSIENT );
 		wp_clear_scheduled_hook( self::CRON_HOOK );
+		if ( function_exists( 'as_unschedule_all_actions' ) ) {
+			as_unschedule_all_actions( self::SEND_HOOK );
+		}
 	}
 }

@@ -5,6 +5,7 @@ namespace Sonia\WooCommerce\Admin;
 use Sonia\WooCommerce\CredentialStore;
 use Sonia\WooCommerce\RestController;
 use Sonia\WooCommerce\SoniaClient;
+use Sonia\WooCommerce\Sync\Queue;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -14,11 +15,13 @@ final class Actions {
 	const TEST       = 'sonia_wc_test';
 	const DISCONNECT = 'sonia_wc_disconnect';
 	const STATUS     = 'sonia_wc_status';
+	const RETRY      = 'sonia_wc_retry_event';
 
 	public static function register(): void {
 		add_action( 'admin_post_' . self::CONNECT, array( self::class, 'connect' ) );
 		add_action( 'admin_post_' . self::TEST, array( self::class, 'test' ) );
 		add_action( 'admin_post_' . self::DISCONNECT, array( self::class, 'disconnect' ) );
+		add_action( 'admin_post_' . self::RETRY, array( self::class, 'retry' ) );
 		add_action( 'wp_ajax_' . self::STATUS, array( self::class, 'status' ) );
 		add_filter( 'allowed_redirect_hosts', array( self::class, 'allow_sonia_host' ) );
 	}
@@ -93,12 +96,22 @@ final class Actions {
 		self::back( $ok ? 'test_ok' : 'test_failed' );
 	}
 
+	public static function retry(): void {
+		self::guard( self::RETRY );
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$event_id = isset( $_POST['event_id'] ) ? sanitize_text_field( wp_unslash( $_POST['event_id'] ) ) : '';
+
+		self::back( '' !== $event_id && Queue::retry( $event_id ) ? 'retry_queued' : 'retry_failed' );
+	}
+
 	public static function disconnect(): void {
 		self::guard( self::DISCONNECT );
 
 		$result = CredentialStore::is_connected() ? SoniaClient::disconnect() : array( 'ok' => true );
 		CredentialStore::clear_connection();
 		CredentialStore::clear_state();
+		Queue::clear();
 
 		self::back( $result['ok'] ? 'disconnected' : 'disconnected_local' );
 	}

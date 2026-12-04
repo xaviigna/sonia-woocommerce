@@ -2,6 +2,8 @@
 
 namespace Sonia\WooCommerce;
 
+use Sonia\WooCommerce\Sync\Queue;
+use Sonia\WooCommerce\Sync\Requests;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -120,8 +122,13 @@ final class RestController {
 
 		if ( 'disconnect' === $type ) {
 			CredentialStore::clear_connection();
+			Queue::clear();
 
 			return new WP_REST_Response( array( 'ok' => true ), 200 );
+		}
+
+		if ( Requests::handles( $type ) ) {
+			return Requests::dispatch( $type, $payload );
 		}
 
 		return self::deny( 'sonia_unknown_event', 400 );

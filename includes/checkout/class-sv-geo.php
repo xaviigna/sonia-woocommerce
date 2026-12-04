@@ -1,0 +1,203 @@
+<?php
+
+namespace Sonia\WooCommerce\Checkout;
+
+use WC_Order;
+
+defined( 'ABSPATH' ) || exit;
+
+final class SvGeo {
+
+	const COUNTRY = 'SV';
+
+	const STATE_CODES = array(
+		'SV-AH' => 'Ahuachapán',
+		'SV-SA' => 'Santa Ana',
+		'SV-SO' => 'Sonsonate',
+		'SV-CH' => 'Chalatenango',
+		'SV-LI' => 'La Libertad',
+		'SV-SS' => 'San Salvador',
+		'SV-CU' => 'Cuscatlán',
+		'SV-PA' => 'La Paz',
+		'SV-CA' => 'Cabañas',
+		'SV-SV' => 'San Vicente',
+		'SV-US' => 'Usulután',
+		'SV-SM' => 'San Miguel',
+		'SV-MO' => 'Morazán',
+		'SV-UN' => 'La Unión',
+	);
+
+	const META_DEPARTMENT   = '_sonia_sv_department';
+	const META_MUNICIPALITY = '_sonia_sv_municipality';
+
+	private static $geo = null;
+
+	public static function geo(): array {
+		if ( null === self::$geo ) {
+			$path = SONIA_WC_PATH . 'assets/data/sv-geo.json';
+			$data = is_readable( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : null;
+			$map  = array();
+
+			if ( is_array( $data ) ) {
+				foreach ( $data as $department ) {
+					if ( isset( $department['name'], $department['municipios'] ) && is_array( $department['municipios'] ) ) {
+						$map[ (string) $department['name'] ] = array_map( 'strval', $department['municipios'] );
+					}
+				}
+			}
+
+			self::$geo = $map;
+		}
+
+		return self::$geo;
+	}
+
+	public static function departments_by_code(): array {
+		$states = function_exists( 'WC' ) && WC()->countries ? WC()->countries->get_states( self::COUNTRY ) : array();
+		if ( ! is_array( $states ) || ! $states ) {
+			return self::STATE_CODES;
+		}
+
+		$map = array();
+		foreach ( $states as $code => $label ) {
+			$name = self::match_department( (string) $label );
+			if ( null !== $name ) {
+				$map[ (string) $code ] = $name;
+			}
+		}
+
+		return $map;
+	}
+
+	public static function state_code( string $department ): ?string {
+		$code = array_search( $department, self::departments_by_code(), true );
+
+		return false === $code ? null : (string) $code;
+	}
+
+	public static function department( string $value ): ?string {
+		$value = trim( $value );
+		if ( '' === $value ) {
+			return null;
+		}
+
+		if ( isset( self::STATE_CODES[ strtoupper( $value ) ] ) ) {
+			return self::STATE_CODES[ strtoupper( $value ) ];
+		}
+
+		$by_code = self::departments_by_code();
+		if ( isset( $by_code[ $value ] ) ) {
+			return $by_code[ $value ];
+		}
+
+		return self::match_department( $value );
+	}
+
+	private static function match_department( string $value ): ?string {
+		$needle = self::fold( $value );
+		foreach ( array_keys( self::geo() ) as $name ) {
+			if ( self::fold( $name ) === $needle ) {
+				return $name;
+			}
+		}
+
+		return null;
+	}
+
+	public static function municipality( ?string $department, string $value ): ?string {
+		$needle = self::fold( $value );
+		if ( '' === $needle ) {
+			return null;
+		}
+
+		$geo       = self::geo();
+		$candidate = null !== $department && isset( $geo[ $department ] ) ? array( $department => $geo[ $department ] ) : $geo;
+
+		foreach ( $candidate as $municipios ) {
+			foreach ( $municipios as $name ) {
+				if ( self::fold( $name ) === $needle ) {
+					return $name;
+				}
+			}
+		}
+
+		return null;
+	}
+
+	public static function split_combined( string $value ): array {
+		$parts = explode( '|', $value, 2 );
+		if ( 2 !== count( $parts ) ) {
+			return array( null, null );
+		}
+
+		$geo = self::geo();
+		if ( ! isset( $geo[ $parts[0] ] ) || ! in_array( $parts[1], $geo[ $parts[0] ], true ) ) {
+			return array( null, null );
+		}
+
+		return array( $parts[0], $parts[1] );
+	}
+
+	public static function for_order( WC_Order $order ): array {
+		$department   = (string) $order->get_meta( self::META_DEPARTMENT );
+		$municipality = (string) $order->get_meta( self::META_MUNICIPALITY );
+
+		if ( '' !== $department ) {
+			return array(
+				'department'   => $department,
+				'municipality' => '' !== $municipality ? $municipality : null,
+			);
+		}
+
+		return self::derive( $order );
+	}
+
+	public static function derive( WC_Order $order ): array {
+		foreach ( array( 'shipping', 'billing' ) as $type ) {
+			$combined = BlockFields::value( $order, $type );
+			if ( '' !== $combined ) {
+				list( $department, $municipality ) = self::split_combined( $combined );
+				if ( null !== $department ) {
+					return array(
+						'department'   => $department,
+						'municipality' => $municipality,
+					);
+				}
+			}
+
+			$address = $order->get_address( $type );
+			if ( ! isset( $address['country'] ) || self::COUNTRY !== $address['country'] ) {
+				continue;
+			}
+
+			$department = self::department( isset( $address['state'] ) ? (string) $address['state'] : '' );
+
+			return array(
+				'department'   => $department,
+				'municipality' => self::municipality( $department, isset( $address['city'] ) ? (string) $address['city'] : '' ),
+			);
+		}
+
+		return array(
+			'department'   => null,
+			'municipality' => null,
+		);
+	}
+
+	public static function store_on_order( WC_Order $order ): void {
+		$sv = self::derive( $order );
+
+		if ( null === $sv['department'] ) {
+			$order->delete_meta_data( self::META_DEPARTMENT );
+			$order->delete_meta_data( self::META_MUNICIPALITY );
+			return;
+		}
+
+		$order->update_meta_data( self::META_DEPARTMENT, $sv['department'] );
+		$order->update_meta_data( self::META_MUNICIPALITY, null !== $sv['municipality'] ? $sv['municipality'] : '' );
+	}
+
+	private static function fold( string $value ): string {
+		return strtolower( trim( preg_replace( '/\s+/', ' ', remove_accents( $value ) ) ) );
+	}
+}

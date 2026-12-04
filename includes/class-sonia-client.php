@@ -21,12 +21,23 @@ final class SoniaClient {
 		return self::send( 'disconnect' );
 	}
 
+	public static function send_event( array $event ): array {
+		return self::post( $event );
+	}
+
 	private static function send( string $type ): array {
+		return self::post( array( 'type' => $type ) );
+	}
+
+	private static function post( array $payload ): array {
 		if ( ! CredentialStore::is_connected() ) {
 			return self::result( false, 0, null );
 		}
 
-		$body = wp_json_encode( array( 'type' => $type ) );
+		$body = wp_json_encode( $payload );
+		if ( false === $body ) {
+			return self::result( false, 0, null );
+		}
 
 		$response = wp_remote_post(
 			CredentialStore::api_url() . self::ENDPOINT,

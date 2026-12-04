@@ -409,6 +409,43 @@
 	overflow-wrap: anywhere;
 }
 
+.sonia-wc__rows dd a {
+	color: var(--sonia-primary);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.sonia-wc__failed {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sonia-wc__failed-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 0;
+	padding: 12px 0;
+	border-top: 1px solid var(--sonia-border);
+}
+
+.sonia-wc__failed-body {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.sonia-wc__failed-body code {
+	align-self: flex-start;
+	padding: 1px 6px;
+	border-radius: 6px;
+	background: #F3F4F6;
+	font-size: 12px;
+}
+
 .sonia-wc__swatch {
 	width: 14px;
 	height: 14px;

@@ -11,7 +11,11 @@ WordPress plugin that links a WooCommerce store to a [Sonia](https://soniapp.com
 | Route | Signed with | Purpose |
 |---|---|---|
 | `POST /wp-json/sonia/v1/connect` | one-time `state` | Sonia hands over `connection_id`, `secret`, `team_name`, `api_url` |
-| `POST /wp-json/sonia/v1/event` | connection secret | `config.updated`, `disconnect` |
+| `POST /wp-json/sonia/v1/event` | connection secret | `config.updated`, `disconnect`, `products.page`, `orders.page`, `order.tracking`, `order.status`, `stock.adjust`, `product.update`, `order.create`, `order.cancel` |
+
+Store changes are queued with Action Scheduler (group `sonia`, hook `sonia_wc_send_event`) as `product.upsert`, `product.delete`, `stock.update`, `order.upsert` and `order.delete`.
+
+The El Salvador department and municipality lists come from Sonia's `shared/elSalvador.ts`. Regenerate them with `node bin/sv-geo.mjs <path to elSalvador.ts>`.
 
 ## Development
 

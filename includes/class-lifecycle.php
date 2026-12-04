@@ -16,6 +16,7 @@ final class Lifecycle {
 
 	public static function deactivate(): void {
 		wp_clear_scheduled_hook( Options::CRON_HOOK );
+		Sync\Queue::clear();
 	}
 
 	public static function schedule(): void {

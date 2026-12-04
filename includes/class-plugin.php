@@ -4,6 +4,10 @@ namespace Sonia\WooCommerce;
 
 use Sonia\WooCommerce\Admin\Actions;
 use Sonia\WooCommerce\Admin\SettingsPage;
+use Sonia\WooCommerce\Checkout\BlockFields;
+use Sonia\WooCommerce\Checkout\SvCheckout;
+use Sonia\WooCommerce\Sync\Emitter;
+use Sonia\WooCommerce\Sync\Queue;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,6 +28,12 @@ final class Plugin {
 		add_action( 'init', array( Lifecycle::class, 'schedule' ) );
 		add_action( Options::CRON_HOOK, array( Lifecycle::class, 'run_daily_refresh' ) );
 		add_action( 'rest_api_init', array( RestController::class, 'register' ) );
+
+		Queue::register();
+		Emitter::register();
+		Tracking::register();
+		SvCheckout::register();
+		BlockFields::register();
 
 		if ( is_admin() ) {
 			SettingsPage::register();

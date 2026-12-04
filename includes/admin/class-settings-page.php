@@ -4,6 +4,7 @@ namespace Sonia\WooCommerce\Admin;
 
 use Sonia\WooCommerce\Config;
 use Sonia\WooCommerce\CredentialStore;
+use Sonia\WooCommerce\Sync\Queue;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -71,6 +72,7 @@ final class SettingsPage {
 			'whatsapp'     => Config::whatsapp(),
 			'plan_active'  => Config::plan_active(),
 			'billing_url'  => SONIA_WC_APP . '/billing',
+			'failed'       => Queue::failed(),
 			'manage_url'   => SONIA_WC_APP . '/integrations',
 			'notice'       => self::notice(),
 			'sonia_icon'   => plugins_url( 'assets/images/sonia-icon.png', SONIA_WC_FILE ),
@@ -99,6 +101,8 @@ final class SettingsPage {
 			'disconnected'       => array( 'success', __( 'Your store was disconnected from Sonia.', 'sonia-for-woocommerce' ) ),
 			'disconnected_local' => array( 'warning', __( 'Your store was disconnected here, but Sonia could not be reached. You can also remove the store from Integrations in Sonia.', 'sonia-for-woocommerce' ) ),
 			'not_connected'      => array( 'error', __( 'Your store is not connected to Sonia.', 'sonia-for-woocommerce' ) ),
+			'retry_queued'       => array( 'success', __( 'The event was queued again.', 'sonia-for-woocommerce' ) ),
+			'retry_failed'       => array( 'error', __( 'The event could not be queued again.', 'sonia-for-woocommerce' ) ),
 		);
 
 		return isset( $notices[ $code ] ) ? $notices[ $code ] : null;

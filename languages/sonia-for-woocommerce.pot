@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T19:04:37+00:00\n"
-"Project-Id-Version: Sonia for WooCommerce 0.1.0\n"
+"POT-Creation-Date: 2026-12-04T19:30:45+00:00\n"
+"Project-Id-Version: Sonia for WooCommerce 0.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sonia-for-woocommerce\n"
 "X-Domain: sonia-for-woocommerce\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -33,8 +33,8 @@ msgstr ""
 
 #. Author of the plugin
 #: sonia-for-woocommerce.php:10
-#: includes/admin/class-settings-page.php:29
 #: includes/admin/class-settings-page.php:30
+#: includes/admin/class-settings-page.php:31
 #: includes/admin/views/settings-page.php:18
 #: includes/admin/views/settings-page.php:23
 #: includes/admin/views/settings-page.php:47
@@ -42,41 +42,49 @@ msgstr ""
 msgid "Sonia"
 msgstr ""
 
-#: includes/admin/class-actions.php:108
+#: includes/admin/class-actions.php:121
 msgid "You do not have permission to do this."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:51
+#: includes/admin/class-settings-page.php:52
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:59
+#: includes/admin/class-settings-page.php:60
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:97
+#: includes/admin/class-settings-page.php:99
 msgid "The connection with Sonia works."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:98
+#: includes/admin/class-settings-page.php:100
 msgid "Sonia did not answer. Check that your store can reach soniapp.com and try again."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:99
+#: includes/admin/class-settings-page.php:101
 msgid "Your store was disconnected from Sonia."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:100
+#: includes/admin/class-settings-page.php:102
 msgid "Your store was disconnected here, but Sonia could not be reached. You can also remove the store from Integrations in Sonia."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:101
+#: includes/admin/class-settings-page.php:103
 msgid "Your store is not connected to Sonia."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:104
+msgid "The event was queued again."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:105
+msgid "The event could not be queued again."
 msgstr ""
 
 #: includes/admin/views/settings-page.php:11
 #: includes/admin/views/settings-page.php:120
-#: includes/admin/views/settings-page.php:165
+#: includes/admin/views/settings-page.php:208
 msgid "WhatsApp button"
 msgstr ""
 
@@ -85,6 +93,7 @@ msgid "Your customers write to you from any product; chats land in your Sonia in
 msgstr ""
 
 #: includes/admin/views/settings-page.php:12
+#: includes/admin/views/settings-page.php:132
 msgid "Orders and stock in sync"
 msgstr ""
 
@@ -93,6 +102,7 @@ msgid "See your store orders and products inside Sonia."
 msgstr ""
 
 #: includes/admin/views/settings-page.php:13
+#: includes/admin/views/settings-page.php:142
 msgid "Automatic shipping labels"
 msgstr ""
 
@@ -158,10 +168,12 @@ msgid "Store"
 msgstr ""
 
 #: includes/admin/views/settings-page.php:123
+#: includes/admin/views/settings-page.php:137
 msgid "Inactive — needs a plan"
 msgstr ""
 
 #: includes/admin/views/settings-page.php:125
+#: includes/admin/views/settings-page.php:135
 msgid "Active"
 msgstr ""
 
@@ -169,85 +181,125 @@ msgstr ""
 msgid "Inactive"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:133
+#: includes/admin/views/settings-page.php:143
+msgid "Set up in Sonia"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:147
 msgid "Connected since"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:143
+#: includes/admin/views/settings-page.php:157
 msgid "Test connection"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:145
+#: includes/admin/views/settings-page.php:159
 msgid "Disconnect this store from Sonia?"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:148
+#: includes/admin/views/settings-page.php:162
 msgid "Disconnect"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:156
+#: includes/admin/views/settings-page.php:170
 msgid "Activate a plan in Sonia"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:157
+#: includes/admin/views/settings-page.php:171
 msgid "Your store is connected. The WhatsApp button, order and stock sync and shipping labels turn on with any plan."
 msgstr ""
 
-#: includes/admin/views/settings-page.php:159
+#: includes/admin/views/settings-page.php:173
 msgid "See plans"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:168
+#: includes/admin/views/settings-page.php:180
+msgid "Updates that did not reach Sonia"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:181
+msgid "Sonia rejected these updates or could not be reached after several tries."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:192
+msgid "No answer"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:198
+msgid "Retry"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:211
 msgid "Number"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:172
+#: includes/admin/views/settings-page.php:215
 msgid "Position"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:173
+#: includes/admin/views/settings-page.php:216
 msgid "Bottom left"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:173
+#: includes/admin/views/settings-page.php:216
 msgid "Bottom right"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:176
+#: includes/admin/views/settings-page.php:219
 msgid "Colour"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:180
+#: includes/admin/views/settings-page.php:223
 msgid "Greeting"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:184
+#: includes/admin/views/settings-page.php:227
 msgid "Product pages"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:185
+#: includes/admin/views/settings-page.php:228
 msgid "Mentions the product"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:185
-#: includes/admin/views/settings-page.php:189
+#: includes/admin/views/settings-page.php:228
+#: includes/admin/views/settings-page.php:232
 msgid "Uses the greeting"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:188
+#: includes/admin/views/settings-page.php:231
 msgid "Order received page"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:189
+#: includes/admin/views/settings-page.php:232
 msgid "Mentions the order number"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:196
+#: includes/admin/views/settings-page.php:239
 msgid "Set up from Sonia."
 msgstr ""
 
-#: includes/admin/views/settings-page.php:197
+#: includes/admin/views/settings-page.php:240
 msgid "Open Integrations in Sonia"
+msgstr ""
+
+#: includes/checkout/class-block-fields.php:35
+msgid "Municipality (El Salvador)"
+msgstr ""
+
+#: includes/checkout/class-sv-checkout.php:40
+msgid "Department"
+msgstr ""
+
+#: includes/checkout/class-sv-checkout.php:44
+msgid "Municipality"
+msgstr ""
+
+#: includes/checkout/class-sv-checkout.php:71
+msgid "Select a municipality"
+msgstr ""
+
+#: includes/checkout/class-sv-checkout.php:72
+msgid "Select a department first"
 msgstr ""
 
 #: includes/class-chat-button.php:53
@@ -264,6 +316,51 @@ msgstr ""
 msgid "Hi, I am writing about my order #%s"
 msgstr ""
 
-#: includes/class-plugin.php:51
+#: includes/class-plugin.php:61
 msgid "Sonia for WooCommerce needs WooCommerce to be installed and active."
+msgstr ""
+
+#: includes/class-tracking.php:52
+#: includes/class-tracking.php:76
+#: includes/class-tracking.php:96
+#: includes/sync/class-requests.php:386
+msgid "Shipping"
+msgstr ""
+
+#: includes/class-tracking.php:101
+msgid "Courier"
+msgstr ""
+
+#: includes/class-tracking.php:102
+msgid "Tracking number"
+msgstr ""
+
+#: includes/class-tracking.php:105
+msgid "Track shipment"
+msgstr ""
+
+#: includes/class-tracking.php:109
+msgid "Download label"
+msgstr ""
+
+#: includes/class-tracking.php:116
+#, php-format
+msgid "Your order is on its way with %1$s. Tracking number: %2$s."
+msgstr ""
+
+#: includes/class-tracking.php:123
+#, php-format
+msgid "Track it here: %s"
+msgstr ""
+
+#: includes/sync/class-requests.php:198
+msgid "Status updated from Sonia."
+msgstr ""
+
+#: includes/sync/class-requests.php:404
+msgid "Order created from Sonia."
+msgstr ""
+
+#: includes/sync/class-requests.php:420
+msgid "Cancelled from Sonia."
 msgstr ""
