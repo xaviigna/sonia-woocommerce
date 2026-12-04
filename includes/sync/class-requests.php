@@ -50,14 +50,25 @@ final class Requests {
 			if ( null !== $cached ) {
 				return new WP_REST_Response( $cached, 200 );
 			}
+
+			if ( ! RequestLog::lock( $request_id ) ) {
+				return self::error( 'sonia_request_in_progress', 409 );
+			}
 		}
 
 		$method = self::HANDLERS[ $type ];
-		$result = EchoGuard::run(
-			static function () use ( $method, $payload ) {
-				return self::$method( $payload );
+
+		try {
+			$result = EchoGuard::run(
+				static function () use ( $method, $payload ) {
+					return self::$method( $payload );
+				}
+			);
+		} finally {
+			if ( $idempotent ) {
+				RequestLog::unlock( $request_id );
 			}
-		);
+		}
 
 		if ( $result instanceof WP_Error ) {
 			return $result;
@@ -339,6 +350,23 @@ final class Requests {
 			}
 
 			$fees[] = array( $quantity > 1 ? $name . ' × ' . $quantity : $name, wc_format_decimal( $total ) );
+		}
+
+		$existing = wc_get_orders(
+			array(
+				'type'       => 'shop_order',
+				'status'     => array_keys( wc_get_order_statuses() ),
+				'limit'      => 1,
+				'meta_key'   => '_sonia_order_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
+				'meta_value' => $sonia_id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_value
+			)
+		);
+		if ( $existing && $existing[0] instanceof WC_Order ) {
+			return array(
+				'ok'       => true,
+				'order_id' => $existing[0]->get_id(),
+				'number'   => (string) $existing[0]->get_order_number(),
+			);
 		}
 
 		$order = wc_create_order( array( 'created_via' => 'sonia' ) );

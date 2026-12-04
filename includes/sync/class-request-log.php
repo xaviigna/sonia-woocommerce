@@ -8,8 +8,9 @@ defined( 'ABSPATH' ) || exit;
 
 final class RequestLog {
 
-	const LIMIT = 500;
-	const TTL   = 7 * DAY_IN_SECONDS;
+	const LIMIT    = 500;
+	const TTL      = 7 * DAY_IN_SECONDS;
+	const LOCK_TTL = 2 * MINUTE_IN_SECONDS;
 
 	public static function find( string $request_id ): ?array {
 		$log = self::entries();
@@ -32,6 +33,29 @@ final class RequestLog {
 		);
 
 		update_option( Options::REQUEST_LOG, array_slice( $log, 0, self::LIMIT, true ), false );
+	}
+
+	public static function lock( string $request_id ): bool {
+		$key = self::lock_key( $request_id );
+
+		if ( add_option( $key, time(), '', false ) ) {
+			return true;
+		}
+
+		if ( (int) get_option( $key, 0 ) < time() - self::LOCK_TTL ) {
+			update_option( $key, time(), false );
+			return true;
+		}
+
+		return false;
+	}
+
+	public static function unlock( string $request_id ): void {
+		delete_option( self::lock_key( $request_id ) );
+	}
+
+	private static function lock_key( string $request_id ): string {
+		return 'sonia_wc_lock_' . md5( $request_id );
 	}
 
 	private static function entries(): array {

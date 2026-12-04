@@ -134,6 +134,7 @@ final class Payloads {
 			'shipping_lines'       => $shipping_lines,
 			'line_items'           => $line_items,
 			'sv'                   => SvGeo::for_order( $order ),
+			'sonia_order_id'       => '' !== (string) $order->get_meta( '_sonia_order_id' ) ? (string) $order->get_meta( '_sonia_order_id' ) : null,
 		);
 	}
 
