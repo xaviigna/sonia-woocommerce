@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:          Sonia for WooCommerce
- * Plugin URI:           https://soniapp.com
+ * Plugin URI:           https://github.com/xaviigna/sonia-woocommerce
  * Description:          Connects your WooCommerce store to Sonia, the WhatsApp and Instagram inbox for online stores, and adds a WhatsApp chat button to your store.
  * Version:              0.2.1
  * Requires at least:    6.0
