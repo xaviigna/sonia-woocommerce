@@ -2,7 +2,7 @@
 /**
  * Plugin Name:          Sonia for WooCommerce
  * Description:          Connects your WooCommerce store to Sonia, the WhatsApp and Instagram inbox for online stores, and adds a WhatsApp chat button to your store.
- * Version:              0.2.2
+ * Version:              0.2.3
  * Requires at least:    6.0
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SONIA_WC_VERSION', '0.2.2' );
+define( 'SONIA_WC_VERSION', '0.2.3' );
 define( 'SONIA_WC_FILE', __FILE__ );
 define( 'SONIA_WC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SONIA_WC_URL', plugin_dir_url( __FILE__ ) );

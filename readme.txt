@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, chat, instagram, inbox
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,9 @@ From Integrations in Sonia. Changes reach your store right away.
 Go to WooCommerce > Sonia and click "Disconnect". Your store forgets the connection even if Sonia cannot be reached.
 
 == Changelog ==
+
+= 0.2.3 =
+* Works with All In One WP Security (AIOS) out of the box: the plugin's own signed REST route is added to AIOS's allowed REST routes, so "Disallow unauthorized REST requests" no longer blocks Sonia.
 
 = 0.2.2 =
 * Orders created from Sonia show "Sonia" as their origin in the WooCommerce orders list.

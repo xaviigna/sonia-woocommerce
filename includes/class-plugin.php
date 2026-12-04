@@ -13,12 +13,23 @@ defined( 'ABSPATH' ) || exit;
 
 final class Plugin {
 
+	public static function allow_route_in_aios( $routes ): array {
+		$routes = is_array( $routes ) ? $routes : array();
+		foreach ( array( 'sonia', '/sonia' ) as $namespace ) {
+			if ( ! in_array( $namespace, $routes, true ) ) {
+				$routes[] = $namespace;
+			}
+		}
+		return $routes;
+	}
+
 	public static function boot(): void {
 		if ( class_exists( UpdateChecker::class, false ) ) {
 			( new UpdateChecker() )->register();
 		}
 
 		add_action( 'init', array( self::class, 'load_translations' ) );
+		add_filter( 'aios_whitelisted_rest_routes', array( self::class, 'allow_route_in_aios' ) );
 
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			add_action( 'admin_notices', array( self::class, 'missing_woocommerce_notice' ) );
