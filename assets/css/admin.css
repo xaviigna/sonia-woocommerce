@@ -1,159 +1,296 @@
 .sonia-wc {
 	--sonia-primary: #4F46E5;
 	--sonia-primary-hover: #4338CA;
+	--sonia-primary-soft: #EEF2FF;
 	--sonia-text: #111827;
 	--sonia-muted: #6B7280;
+	--sonia-dimmed: #9CA3AF;
 	--sonia-border: #E5E7EB;
-	--sonia-surface: #FFFFFF;
-	max-width: 720px;
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--sonia-panel: #F9FAFB;
+	--sonia-success: #059669;
+	--sonia-success-soft: #ECFDF5;
+	--sonia-danger: #DC2626;
 	color: var(--sonia-text);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.sonia-wc *,
+.sonia-wc *::before,
+.sonia-wc *::after {
+	box-sizing: border-box;
+}
+
+.sonia-wc__column {
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 24px 0 40px;
 }
 
 .sonia-wc__header {
 	display: flex;
 	align-items: center;
-	gap: 14px;
-	margin: 20px 0 24px;
+	gap: 12px;
+	margin-bottom: 24px;
 }
 
-.sonia-wc__mark {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 44px;
-	height: 44px;
+.sonia-wc__logo {
+	display: block;
+	width: 40px;
+	height: 40px;
 	border-radius: 12px;
-	background: var(--sonia-primary);
-	color: #fff;
-	font-size: 22px;
-	font-weight: 600;
+	box-shadow: 0 1px 3px rgba(17, 24, 39, 0.12);
 }
 
 .sonia-wc__brand {
 	margin: 0;
-	font-size: 20px;
+	font-size: 17px;
 	font-weight: 600;
 	line-height: 1.3;
 }
 
-.sonia-wc__tagline,
-.sonia-wc__text,
-.sonia-wc__fineprint {
-	margin: 4px 0 0;
+.sonia-wc__tagline {
+	margin: 2px 0 0;
 	color: var(--sonia-muted);
-	font-size: 14px;
-	line-height: 1.5;
-}
-
-.sonia-wc__fineprint {
-	margin-top: 16px;
 	font-size: 13px;
-}
-
-.sonia-wc__fineprint a {
-	color: var(--sonia-primary);
+	line-height: 1.45;
 }
 
 .sonia-wc__card {
-	margin-bottom: 16px;
-	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	padding: 40px;
 	border: 1px solid var(--sonia-border);
-	border-radius: 16px;
-	background: var(--sonia-surface);
-	box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+	border-radius: 24px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 12px 32px -12px rgba(17, 24, 39, 0.12);
 }
 
-.sonia-wc__row {
-	display: flex;
+.sonia-wc__card + .sonia-wc__card {
+	margin-top: 16px;
+}
+
+.sonia-wc__card--compact {
+	gap: 16px;
+	padding: 28px 40px;
+}
+
+.sonia-wc__plan {
+	flex-direction: row;
 	align-items: center;
 	justify-content: space-between;
-	gap: 12px;
+	gap: 20px;
+	padding: 24px 28px;
+	border-color: #C7D2FE;
+	background: var(--sonia-primary-soft);
+	box-shadow: none;
+}
+
+.sonia-wc__plan-body {
+	min-width: 0;
+}
+
+.sonia-wc__plan-text {
+	margin: 6px 0 0;
+	color: var(--sonia-muted);
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.sonia-wc__plan .sonia-wc__button {
+	flex: none;
+	text-decoration: none;
+}
+
+.sonia-wc__pair {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+}
+
+.sonia-wc__tile {
+	display: block;
+	width: 64px;
+	height: 64px;
+	border-radius: 18px;
+	object-fit: cover;
+	box-shadow: 0 0 0 1px var(--sonia-border), 0 6px 16px -4px rgba(17, 24, 39, 0.18);
+}
+
+.sonia-wc__chip {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--sonia-panel);
+	box-shadow: 0 0 0 1px var(--sonia-border);
+	color: var(--sonia-dimmed);
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sonia-wc__chip svg {
+	display: block;
+}
+
+.sonia-wc__chip-done {
+	display: none;
+}
+
+.sonia-wc__chip--done,
+.sonia-wc__connect.is-connected .sonia-wc__chip {
+	background: var(--sonia-success-soft);
+	box-shadow: 0 0 0 1px #A7F3D0;
+	color: var(--sonia-success);
+}
+
+.sonia-wc__connect.is-connected .sonia-wc__chip-idle {
+	display: none;
+}
+
+.sonia-wc__connect.is-connected .sonia-wc__chip-done {
+	display: block;
+}
+
+.sonia-wc__heading {
+	text-align: center;
 }
 
 .sonia-wc__title {
-	margin: 0 0 8px;
-	font-size: 16px;
+	margin: 0;
+	padding: 0;
+	color: var(--sonia-text);
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.sonia-wc__subtitle {
+	max-width: 460px;
+	margin: 8px auto 0;
+	color: var(--sonia-muted);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.sonia-wc__section-title {
+	margin: 0;
+	font-size: 15px;
 	font-weight: 600;
 }
 
-.sonia-wc__row .sonia-wc__title {
+.sonia-wc__benefits {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin: 0;
+	padding: 20px;
+	border-radius: 16px;
+	background: var(--sonia-panel);
+	list-style: none;
+}
+
+.sonia-wc__benefit {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
 	margin: 0;
 }
 
-.sonia-wc__badge {
-	padding: 2px 10px;
+.sonia-wc__benefit-icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	background: var(--sonia-primary-soft);
+	color: var(--sonia-primary);
+}
+
+.sonia-wc__benefit-icon svg {
+	display: block;
+}
+
+.sonia-wc__benefit-body {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	padding-top: 1px;
+}
+
+.sonia-wc__benefit-label {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.sonia-wc__benefit-text {
+	color: var(--sonia-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.sonia-wc__pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 9px;
 	border-radius: 999px;
 	background: #F3F4F6;
 	color: var(--sonia-muted);
 	font-size: 12px;
 	font-weight: 500;
+	line-height: 1.5;
 }
 
-.sonia-wc__badge--on {
-	background: #EEF2FF;
-	color: var(--sonia-primary);
+.sonia-wc__pill--success {
+	background: var(--sonia-success-soft);
+	color: #047857;
 }
 
-.sonia-wc__list {
-	display: grid;
-	grid-template-columns: minmax(140px, max-content) 1fr;
-	gap: 10px 24px;
-	margin: 20px 0 0;
-	font-size: 14px;
-}
-
-.sonia-wc__list dt {
-	color: var(--sonia-muted);
-}
-
-.sonia-wc__list dd {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	margin: 0;
-	overflow-wrap: anywhere;
-}
-
-.sonia-wc__swatch {
-	width: 14px;
-	height: 14px;
-	border-radius: 50%;
-	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
-}
-
-.sonia-wc__actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
-	margin-top: 24px;
+.sonia-wc__cta {
+	width: 100%;
+	max-width: 360px;
+	margin: 0 auto;
+	text-align: center;
 }
 
 .sonia-wc form {
 	margin: 0;
 }
 
-.sonia-wc__card > form {
-	margin-top: 20px;
-}
-
 .sonia-wc__button {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
 	min-height: 40px;
 	padding: 0 18px;
 	border: 1px solid transparent;
-	border-radius: 10px;
+	border-radius: 12px;
 	font: inherit;
 	font-size: 14px;
 	font-weight: 500;
+	line-height: 1;
 	cursor: pointer;
-	transition: background-color 0.15s ease, border-color 0.15s ease;
+	transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .sonia-wc__button:focus-visible {
 	outline: 2px solid var(--sonia-primary);
 	outline-offset: 2px;
+}
+
+.sonia-wc__button:disabled {
+	cursor: default;
+	opacity: 0.7;
 }
 
 .sonia-wc__button--primary {
@@ -163,86 +300,35 @@
 
 .sonia-wc__button--primary:hover {
 	background: var(--sonia-primary-hover);
+	color: #fff;
 }
 
-.sonia-wc__button--ghost {
+.sonia-wc__button--block {
+	width: 100%;
+	min-height: 48px;
+	border-radius: 14px;
+	font-size: 15px;
+	box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.55);
+}
+
+.sonia-wc__button--secondary {
 	border-color: var(--sonia-border);
 	background: #fff;
-	color: #B91C1C;
-}
-
-.sonia-wc__button--ghost:hover {
-	border-color: #FCA5A5;
-	background: #FEF2F2;
-}
-
-.sonia-wc__notice {
-	margin-bottom: 16px;
-	padding: 12px 16px;
-	border-radius: 12px;
-	font-size: 14px;
-}
-
-.sonia-wc__notice--success {
-	background: #ECFDF5;
-	color: #065F46;
-}
-
-.sonia-wc__notice--warning {
-	background: #FFFBEB;
-	color: #92400E;
-}
-
-.sonia-wc__notice--error {
-	background: #FEF2F2;
-	color: #991B1B;
-}
-
-.sonia-wc__connect {
-	padding: 40px 32px 28px;
-	text-align: center;
-}
-
-.sonia-wc__connect .sonia-wc__text {
-	max-width: 440px;
-	margin: 8px auto 0;
-}
-
-.sonia-wc__connect-icon {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 56px;
-	height: 56px;
-	margin-bottom: 16px;
-	border-radius: 16px;
-	background: #EEF2FF;
-	color: var(--sonia-primary);
-}
-
-.sonia-wc__hero-title {
-	margin: 0;
-	font-size: 22px;
-	font-weight: 600;
-	line-height: 1.3;
 	color: var(--sonia-text);
 }
 
-.sonia-wc__card > .sonia-wc__connect-form {
-	margin-top: 24px;
+.sonia-wc__button--secondary:hover {
+	border-color: #D1D5DB;
+	background: var(--sonia-panel);
 }
 
-.sonia-wc__button--large {
-	min-height: 48px;
-	padding: 0 28px;
-	border-radius: 12px;
-	font-size: 15px;
-	box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+.sonia-wc__button--danger {
+	background: transparent;
+	color: var(--sonia-danger);
 }
 
-.sonia-wc__button:disabled {
-	cursor: default;
-	opacity: 0.7;
+.sonia-wc__button--danger:hover {
+	background: #FEF2F2;
 }
 
 .sonia-wc__live {
@@ -250,10 +336,13 @@
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
-	min-height: 20px;
-	margin: 14px 0 0;
+	margin: 0;
 	color: var(--sonia-muted);
 	font-size: 13px;
+}
+
+.sonia-wc__live:not(:empty) {
+	margin-top: 12px;
 }
 
 .sonia-wc__connect.is-waiting .sonia-wc__live::before {
@@ -267,37 +356,109 @@
 }
 
 .sonia-wc__connect.is-connected .sonia-wc__live {
-	color: #047857;
-	font-size: 15px;
+	color: var(--sonia-success);
+	font-size: 14px;
 	font-weight: 600;
 }
 
-.sonia-wc__connect.is-connected .sonia-wc__connect-icon {
-	background: #ECFDF5;
-	color: #059669;
-}
-
-.sonia-wc__success {
+.sonia-wc__hint {
 	display: flex;
 	align-items: center;
-	gap: 16px;
-}
-
-.sonia-wc__success .sonia-wc__text {
-	margin-top: 2px;
-}
-
-.sonia-wc__check {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
 	justify-content: center;
-	width: 48px;
-	height: 48px;
+	gap: 6px;
+	margin: 12px 0 0;
+	color: var(--sonia-dimmed);
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+.sonia-wc__hint svg {
+	flex: none;
+}
+
+.sonia-wc__rows {
+	margin: 0;
+	border: 1px solid var(--sonia-border);
+	border-radius: 16px;
+	overflow: hidden;
+}
+
+.sonia-wc__rows-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 14px 18px;
+	font-size: 14px;
+}
+
+.sonia-wc__rows-item + .sonia-wc__rows-item {
+	border-top: 1px solid var(--sonia-border);
+}
+
+.sonia-wc__rows dt {
+	color: var(--sonia-muted);
+}
+
+.sonia-wc__rows dd {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	text-align: right;
+	overflow-wrap: anywhere;
+}
+
+.sonia-wc__swatch {
+	width: 14px;
+	height: 14px;
 	border-radius: 50%;
-	background: var(--sonia-primary);
-	color: #fff;
-	box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.sonia-wc__actions {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+}
+
+.sonia-wc__footer {
+	margin: 20px 0 0;
+	color: var(--sonia-muted);
+	font-size: 13px;
+	text-align: center;
+}
+
+.sonia-wc__footer a {
+	color: var(--sonia-primary);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.sonia-wc__footer a:hover {
+	text-decoration: underline;
+}
+
+.sonia-wc__notice {
+	margin-bottom: 16px;
+	padding: 12px 16px;
+	border-radius: 14px;
+	font-size: 14px;
+}
+
+.sonia-wc__notice--success {
+	background: var(--sonia-success-soft);
+	color: #065F46;
+}
+
+.sonia-wc__notice--warning {
+	background: #FFFBEB;
+	color: #92400E;
+}
+
+.sonia-wc__notice--error {
+	background: #FEF2F2;
+	color: #991B1B;
 }
 
 @keyframes sonia-wc-spin {
@@ -312,13 +473,52 @@
 	}
 }
 
-@media (max-width: 600px) {
-	.sonia-wc__list {
-		grid-template-columns: 1fr;
-		gap: 2px;
+@media (max-width: 782px) {
+	.sonia-wc__column {
+		padding-top: 16px;
 	}
 
-	.sonia-wc__list dd {
-		margin-bottom: 10px;
+	.sonia-wc__card,
+	.sonia-wc__card--compact {
+		gap: 20px;
+		padding: 28px 20px;
+		border-radius: 20px;
+	}
+
+	.sonia-wc__title {
+		font-size: 20px;
+	}
+
+	.sonia-wc__plan {
+		flex-direction: column;
+		align-items: stretch;
+		padding: 24px 20px;
+	}
+
+	.sonia-wc__benefits {
+		padding: 16px;
+	}
+
+	.sonia-wc__rows-item {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 4px;
+	}
+
+	.sonia-wc__rows dd {
+		text-align: left;
+	}
+
+	.sonia-wc__actions {
+		flex-direction: column-reverse;
+	}
+
+	.sonia-wc__actions form,
+	.sonia-wc__actions .sonia-wc__button {
+		width: 100%;
+	}
+
+	.sonia-wc__actions .sonia-wc__button {
+		min-height: 44px;
 	}
 }

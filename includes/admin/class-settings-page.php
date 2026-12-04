@@ -69,8 +69,12 @@ final class SettingsPage {
 			'site_host'    => (string) wp_parse_url( home_url(), PHP_URL_HOST ),
 			'app_origin'   => self::app_origin(),
 			'whatsapp'     => Config::whatsapp(),
+			'plan_active'  => Config::plan_active(),
+			'billing_url'  => SONIA_WC_APP . '/billing',
 			'manage_url'   => SONIA_WC_APP . '/integrations',
 			'notice'       => self::notice(),
+			'sonia_icon'   => plugins_url( 'assets/images/sonia-icon.png', SONIA_WC_FILE ),
+			'woo_icon'     => plugins_url( 'assets/images/woocommerce.png', SONIA_WC_FILE ),
 		);
 
 		require SONIA_WC_PATH . 'includes/admin/views/settings-page.php';

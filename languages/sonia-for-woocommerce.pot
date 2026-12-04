@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T18:51:47+00:00\n"
+"POT-Creation-Date: 2026-12-04T19:04:37+00:00\n"
 "Project-Id-Version: Sonia for WooCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sonia-for-woocommerce\n"
 "X-Domain: sonia-for-woocommerce\n"
@@ -35,8 +35,10 @@ msgstr ""
 #: sonia-for-woocommerce.php:10
 #: includes/admin/class-settings-page.php:29
 #: includes/admin/class-settings-page.php:30
-#: includes/admin/views/settings-page.php:11
-#: includes/admin/views/settings-page.php:16
+#: includes/admin/views/settings-page.php:18
+#: includes/admin/views/settings-page.php:23
+#: includes/admin/views/settings-page.php:47
+#: includes/admin/views/settings-page.php:95
 msgid "Sonia"
 msgstr ""
 
@@ -52,152 +54,199 @@ msgstr ""
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:93
+#: includes/admin/class-settings-page.php:97
 msgid "The connection with Sonia works."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:94
+#: includes/admin/class-settings-page.php:98
 msgid "Sonia did not answer. Check that your store can reach soniapp.com and try again."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:95
+#: includes/admin/class-settings-page.php:99
 msgid "Your store was disconnected from Sonia."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:96
+#: includes/admin/class-settings-page.php:100
 msgid "Your store was disconnected here, but Sonia could not be reached. You can also remove the store from Integrations in Sonia."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:97
+#: includes/admin/class-settings-page.php:101
 msgid "Your store is not connected to Sonia."
 msgstr ""
 
-#: includes/admin/views/settings-page.php:17
+#: includes/admin/views/settings-page.php:11
+#: includes/admin/views/settings-page.php:120
+#: includes/admin/views/settings-page.php:165
+msgid "WhatsApp button"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:11
+msgid "Your customers write to you from any product; chats land in your Sonia inbox."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:12
+msgid "Orders and stock in sync"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:12
+msgid "See your store orders and products inside Sonia."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:13
+msgid "Automatic shipping labels"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:13
+msgid "Create the courier label from the order, without copying data."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:24
 msgid "Answer your customers on WhatsApp and Instagram, with your store at hand."
 msgstr ""
 
-#: includes/admin/views/settings-page.php:36
+#: includes/admin/views/settings-page.php:43
 msgid "Finish connecting in the Sonia window…"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:37
+#: includes/admin/views/settings-page.php:44
 msgid "Connected ✓"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:42
-msgid "Connect your store"
+#: includes/admin/views/settings-page.php:56
+msgid "Connect your store to Sonia"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:43
+#: includes/admin/views/settings-page.php:57
 msgid "Link this store to your Sonia team. A Sonia window opens, you pick your team and confirm, and this page updates on its own."
 msgstr ""
 
-#: includes/admin/views/settings-page.php:47
+#: includes/admin/views/settings-page.php:68
+msgid "Soon"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:81
 msgid "Connect to Sonia"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:51
-msgid "Do not have an account yet?"
+#: includes/admin/views/settings-page.php:84
+msgid "You confirm in Sonia. Nothing is shared until you do."
 msgstr ""
 
-#: includes/admin/views/settings-page.php:52
-msgid "Create one at soniapp.com"
+#: includes/admin/views/settings-page.php:89
+msgid "Don't have an account?"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:67
+#: includes/admin/views/settings-page.php:90
+msgid "Create one free at soniapp.com"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:106
 #, php-format
 msgid "Connected to %s"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:68
+#: includes/admin/views/settings-page.php:107
 msgid "Connected to Sonia"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:76
-#: includes/admin/views/settings-page.php:105
-msgid "WhatsApp button"
-msgstr ""
-
-#: includes/admin/views/settings-page.php:79
-#: includes/admin/views/settings-page.php:107
-msgid "Active"
-msgstr ""
-
-#: includes/admin/views/settings-page.php:81
-#: includes/admin/views/settings-page.php:109
-msgid "Inactive"
-msgstr ""
-
-#: includes/admin/views/settings-page.php:85
-msgid "Connected on"
-msgstr ""
-
-#: includes/admin/views/settings-page.php:93
-msgid "Test connection"
-msgstr ""
-
-#: includes/admin/views/settings-page.php:95
-msgid "Disconnect this store from Sonia?"
-msgstr ""
-
-#: includes/admin/views/settings-page.php:98
-msgid "Disconnect"
-msgstr ""
-
-#: includes/admin/views/settings-page.php:114
-msgid "Number"
+#: includes/admin/views/settings-page.php:111
+msgid "Chats and settings now flow between your store and Sonia."
 msgstr ""
 
 #: includes/admin/views/settings-page.php:116
+msgid "Store"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:123
+msgid "Inactive — needs a plan"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:125
+msgid "Active"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:127
+msgid "Inactive"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:133
+msgid "Connected since"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:143
+msgid "Test connection"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:145
+msgid "Disconnect this store from Sonia?"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:148
+msgid "Disconnect"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:156
+msgid "Activate a plan in Sonia"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:157
+msgid "Your store is connected. The WhatsApp button, order and stock sync and shipping labels turn on with any plan."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:159
+msgid "See plans"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:168
+msgid "Number"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:172
 msgid "Position"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:117
+#: includes/admin/views/settings-page.php:173
 msgid "Bottom left"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:117
+#: includes/admin/views/settings-page.php:173
 msgid "Bottom right"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:118
+#: includes/admin/views/settings-page.php:176
 msgid "Colour"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:120
+#: includes/admin/views/settings-page.php:180
 msgid "Greeting"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:122
+#: includes/admin/views/settings-page.php:184
 msgid "Product pages"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:123
+#: includes/admin/views/settings-page.php:185
 msgid "Mentions the product"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:123
-#: includes/admin/views/settings-page.php:125
+#: includes/admin/views/settings-page.php:185
+#: includes/admin/views/settings-page.php:189
 msgid "Uses the greeting"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:124
+#: includes/admin/views/settings-page.php:188
 msgid "Order received page"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:125
+#: includes/admin/views/settings-page.php:189
 msgid "Mentions the order number"
 msgstr ""
 
-#: includes/admin/views/settings-page.php:128
-msgid "Show a WhatsApp chat button on your store so customers can write to you in one tap."
-msgstr ""
-
-#: includes/admin/views/settings-page.php:131
+#: includes/admin/views/settings-page.php:196
 msgid "Set up from Sonia."
 msgstr ""
 
-#: includes/admin/views/settings-page.php:132
+#: includes/admin/views/settings-page.php:197
 msgid "Open Integrations in Sonia"
 msgstr ""
 

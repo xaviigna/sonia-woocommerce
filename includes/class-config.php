@@ -16,10 +16,24 @@ final class Config {
 		return self::sanitize_whatsapp( is_array( $config ) && isset( $config['whatsapp'] ) ? $config['whatsapp'] : array() );
 	}
 
-	public static function save( $config ): void {
-		$whatsapp = is_array( $config ) && isset( $config['whatsapp'] ) ? $config['whatsapp'] : array();
+	public static function plan_active(): bool {
+		$config = get_option( Options::CONFIG, array() );
 
-		update_option( Options::CONFIG, array( 'whatsapp' => self::sanitize_whatsapp( $whatsapp ) ), true );
+		return self::sanitize_plan_active( is_array( $config ) ? $config : array() );
+	}
+
+	public static function save( $config ): void {
+		$config   = is_array( $config ) ? $config : array();
+		$whatsapp = isset( $config['whatsapp'] ) ? $config['whatsapp'] : array();
+
+		update_option(
+			Options::CONFIG,
+			array(
+				'plan'     => array( 'active' => self::sanitize_plan_active( $config ) ),
+				'whatsapp' => self::sanitize_whatsapp( $whatsapp ),
+			),
+			true
+		);
 		update_option( Options::CONFIG_FETCHED_AT, time(), false );
 	}
 
@@ -43,6 +57,14 @@ final class Config {
 		if ( CredentialStore::is_connected() && time() - self::fetched_at() > self::MAX_AGE ) {
 			self::refresh();
 		}
+	}
+
+	public static function sanitize_plan_active( array $config ): bool {
+		if ( ! isset( $config['plan'] ) || ! is_array( $config['plan'] ) || ! array_key_exists( 'active', $config['plan'] ) ) {
+			return true;
+		}
+
+		return (bool) $config['plan']['active'];
 	}
 
 	public static function sanitize_whatsapp( $raw ): array {
