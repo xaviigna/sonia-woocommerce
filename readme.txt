@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, chat, instagram, inbox
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.3
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,7 +36,7 @@ What is sent, and when:
 * When you click "Connect to Sonia": a window opens on app.soniapp.com with your site URL, site name, the address of this plugin's connection endpoint, a one-time code and the address of this settings page.
 * When you confirm in Sonia: Sonia sends a connection id and a secret to your site. Your site replies with the site name, store currency, WooCommerce version, WordPress version and plugin version.
 * When you test or remove the connection, and once a day: your site asks Sonia for the WhatsApp button settings. The request carries only its type.
-* While connected, whenever they change: your published products (name, description, SKU, categories, image URLs, prices, stock), stock changes, and orders (number, status, totals, items, payment method title, customer note, and the customer's billing and shipping name, company, email, phone and address). Sonia uses them to show your catalogue and orders in your inbox and to create shipping labels. They are sent in the background through WooCommerce's Action Scheduler.
+* While connected, whenever they change: your published products (name, description, short description, visible attributes, brand, tags, SKU, categories, image URLs, prices, stock), stock changes, and orders (number, status, totals, items, payment method title, customer note, and the customer's billing and shipping name, company, email, phone and address). Sonia uses them to show your catalogue and orders in your inbox and to create shipping labels. They are sent in the background through WooCommerce's Action Scheduler.
 * While connected, when Sonia asks: Sonia can read pages of your products and orders, add a shipping tracking number to an order, mark an order completed or cancelled, adjust stock, update a product's name, description, prices, SKU or status, and create or cancel orders for sales made in Sonia's chat. Every request is signed with the connection secret.
 
 No data is sent before you click "Connect to Sonia", and nothing is sent after you disconnect. The plugin does not track visitors and sends no analytics.
@@ -73,6 +73,9 @@ From Integrations in Sonia. Changes reach your store right away.
 Go to WooCommerce > Sonia and click "Disconnect". Your store forgets the connection even if Sonia cannot be reached.
 
 == Changelog ==
+
+= 0.3.0 =
+* Sends each product's short description, visible attributes (the "Additional information" table), brand and tags to Sonia, so Sonia can answer customers' technical questions (water resistance, battery, compatibility, materials).
 
 = 0.2.3 =
 * Works with All In One WP Security (AIOS) out of the box: the plugin's own signed REST route is added to AIOS's allowed REST routes, so "Disallow unauthorized REST requests" no longer blocks Sonia.

@@ -14,6 +14,11 @@ final class Payloads {
 	const PUBLIC_STATUSES     = array( 'publish', 'private' );
 	const PRODUCT_TYPES       = array( 'simple', 'variable' );
 	const DESCRIPTION_MAX_LEN = 5000;
+	const SUMMARY_MAX_LEN     = 2000;
+	const ATTRIBUTES_MAX      = 50;
+	const ATTRIBUTE_VALUES    = 50;
+	const TAGS_MAX            = 30;
+	const BRAND_TAXONOMIES    = array( 'product_brand', 'pwb-brand', 'yith_product_brand', 'pa_brand', 'pa_marca' );
 	const IMAGES_MAX          = 10;
 
 	public static function now(): string {
@@ -40,6 +45,10 @@ final class Payloads {
 			'status'         => $product->get_status(),
 			'name'           => self::plain( $product->get_name() ),
 			'description'    => self::truncate( self::plain( $description ), self::DESCRIPTION_MAX_LEN ),
+			'short_description' => self::truncate( self::plain( $product->get_short_description() ), self::SUMMARY_MAX_LEN ),
+			'attributes'     => self::attributes( $product ),
+			'brand'          => self::brand( $product->get_id() ),
+			'tags'           => array_slice( self::term_names( $product->get_id(), 'product_tag' ), 0, self::TAGS_MAX ),
 			'sku'            => (string) $product->get_sku(),
 			'categories'     => self::categories( $product->get_id() ),
 			'images'         => self::images( $product ),
@@ -181,9 +190,52 @@ final class Payloads {
 	}
 
 	private static function categories( int $product_id ): array {
-		$names = wp_get_post_terms( $product_id, 'product_cat', array( 'fields' => 'names' ) );
+		return self::term_names( $product_id, 'product_cat' );
+	}
 
-		return is_array( $names ) ? array_values( array_map( array( self::class, 'plain' ), $names ) ) : array();
+	private static function term_names( int $product_id, string $taxonomy ): array {
+		if ( ! taxonomy_exists( $taxonomy ) ) {
+			return array();
+		}
+		$names = wp_get_post_terms( $product_id, $taxonomy, array( 'fields' => 'names' ) );
+
+		return is_array( $names ) ? array_values( array_filter( array_map( array( self::class, 'plain' ), $names ), 'strlen' ) ) : array();
+	}
+
+	private static function brand( int $product_id ): string {
+		foreach ( self::BRAND_TAXONOMIES as $taxonomy ) {
+			$names = self::term_names( $product_id, $taxonomy );
+			if ( $names ) {
+				return self::truncate( $names[0], 100 );
+			}
+		}
+
+		return '';
+	}
+
+	private static function attributes( WC_Product $product ): array {
+		$out = array();
+		foreach ( $product->get_attributes() as $attribute ) {
+			if ( ! $attribute instanceof WC_Product_Attribute || ! $attribute->get_visible() ) {
+				continue;
+			}
+			$values = $attribute->is_taxonomy()
+				? wc_get_product_terms( $product->get_id(), $attribute->get_name(), array( 'fields' => 'names' ) )
+				: $attribute->get_options();
+			$values = array_values( array_filter( array_map( array( self::class, 'plain' ), (array) $values ), 'strlen' ) );
+			if ( ! $values ) {
+				continue;
+			}
+			$out[] = array(
+				'name'    => self::truncate( self::plain( wc_attribute_label( $attribute->get_name(), $product ) ), 100 ),
+				'options' => array_slice( $values, 0, self::ATTRIBUTE_VALUES ),
+			);
+			if ( count( $out ) >= self::ATTRIBUTES_MAX ) {
+				break;
+			}
+		}
+
+		return $out;
 	}
 
 	private static function images( WC_Product $product ): array {
