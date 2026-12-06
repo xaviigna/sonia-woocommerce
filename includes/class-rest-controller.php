@@ -1,9 +1,9 @@
 <?php
 
-namespace Sonia\WooCommerce;
+namespace Soniapp\WooCommerce;
 
-use Sonia\WooCommerce\Sync\Queue;
-use Sonia\WooCommerce\Sync\Requests;
+use Soniapp\WooCommerce\Sync\Queue;
+use Soniapp\WooCommerce\Sync\Requests;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class RestController {
 
-	const NAMESPACE_V1 = 'sonia/v1';
+	const NAMESPACE_V1 = 'soniapp/v1';
 	const PROTOCOL     = 1;
 
 	public static function register(): void {
@@ -101,7 +101,7 @@ final class RestController {
 				'currency'       => function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : '',
 				'wc_version'     => defined( 'WC_VERSION' ) ? WC_VERSION : '',
 				'wp_version'     => get_bloginfo( 'version' ),
-				'plugin_version' => SONIA_WC_VERSION,
+				'plugin_version' => SONIAPP_VERSION,
 			),
 			200
 		);
@@ -144,7 +144,7 @@ final class RestController {
 			return true;
 		}
 
-		return defined( 'SONIA_WC_APP_URL' ) && 'http' === $parts['scheme'] && in_array( $parts['host'], array( 'localhost', '127.0.0.1' ), true );
+		return defined( 'SONIAPP_APP_URL' ) && 'http' === $parts['scheme'] && in_array( $parts['host'], array( 'localhost', '127.0.0.1' ), true );
 	}
 
 	private static function decode( WP_REST_Request $request ): array {

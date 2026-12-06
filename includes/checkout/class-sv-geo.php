@@ -1,6 +1,6 @@
 <?php
 
-namespace Sonia\WooCommerce\Checkout;
+namespace Soniapp\WooCommerce\Checkout;
 
 use WC_Order;
 
@@ -27,14 +27,15 @@ final class SvGeo {
 		'SV-UN' => 'La Unión',
 	);
 
-	const META_DEPARTMENT   = '_sonia_sv_department';
-	const META_MUNICIPALITY = '_sonia_sv_municipality';
+	const META_DEPARTMENT   = '_soniapp_sv_department';
+	const META_MUNICIPALITY = '_soniapp_sv_municipality';
+	const LEGACY_PREFIX     = '_sonia_sv_';
 
 	private static $geo = null;
 
 	public static function geo(): array {
 		if ( null === self::$geo ) {
-			$path = SONIA_WC_PATH . 'assets/data/sv-geo.json';
+			$path = SONIAPP_PATH . 'assets/data/sv-geo.json';
 			$data = is_readable( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : null;
 			$map  = array();
 
@@ -141,6 +142,10 @@ final class SvGeo {
 	public static function for_order( WC_Order $order ): array {
 		$department   = (string) $order->get_meta( self::META_DEPARTMENT );
 		$municipality = (string) $order->get_meta( self::META_MUNICIPALITY );
+		if ( '' === $department ) {
+			$department   = (string) $order->get_meta( self::LEGACY_PREFIX . 'department' );
+			$municipality = (string) $order->get_meta( self::LEGACY_PREFIX . 'municipality' );
+		}
 
 		if ( '' !== $department ) {
 			return array(

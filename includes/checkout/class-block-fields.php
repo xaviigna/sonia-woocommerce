@@ -1,6 +1,6 @@
 <?php
 
-namespace Sonia\WooCommerce\Checkout;
+namespace Soniapp\WooCommerce\Checkout;
 
 use WC_Order;
 
@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class BlockFields {
 
-	const FIELD_ID = 'sonia/sv-municipality';
+	const FIELD_ID = 'soniapp/sv-municipality';
 
 	public static function register(): void {
 		add_action( 'woocommerce_init', array( self::class, 'register_field' ) );
@@ -32,7 +32,7 @@ final class BlockFields {
 		woocommerce_register_additional_checkout_field(
 			array(
 				'id'       => self::FIELD_ID,
-				'label'    => __( 'Municipality (El Salvador)', 'sonia-for-woocommerce' ),
+				'label'    => __( 'Municipality (El Salvador)', 'soniapp-for-woocommerce' ),
 				'location' => 'address',
 				'type'     => 'select',
 				'required' => false,

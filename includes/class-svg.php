@@ -1,6 +1,6 @@
 <?php
 
-namespace Sonia\WooCommerce;
+namespace Soniapp\WooCommerce;
 
 defined( 'ABSPATH' ) || exit;
 

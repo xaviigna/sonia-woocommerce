@@ -1,9 +1,9 @@
 <?php
 
-namespace Sonia\WooCommerce\Sync;
+namespace Soniapp\WooCommerce\Sync;
 
-use Sonia\WooCommerce\Checkout\SvGeo;
-use Sonia\WooCommerce\Tracking;
+use Soniapp\WooCommerce\Checkout\SvGeo;
+use Soniapp\WooCommerce\Tracking;
 use WC_Data_Exception;
 use WC_Order;
 use WC_Order_Item_Fee;
@@ -206,7 +206,7 @@ final class Requests {
 		}
 
 		if ( $order->get_status() !== $status ) {
-			$order->update_status( $status, __( 'Status updated from Sonia.', 'sonia-for-woocommerce' ) );
+			$order->update_status( $status, __( 'Status updated from Sonia.', 'soniapp-for-woocommerce' ) );
 		}
 
 		return array( 'ok' => true );
@@ -357,8 +357,17 @@ final class Requests {
 				'type'       => 'shop_order',
 				'status'     => array_keys( wc_get_order_statuses() ),
 				'limit'      => 1,
-				'meta_key'   => '_sonia_order_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-				'meta_value' => $sonia_id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+					'relation' => 'OR',
+					array(
+						'key'   => '_soniapp_order_id',
+						'value' => $sonia_id,
+					),
+					array(
+						'key'   => '_sonia_order_id',
+						'value' => $sonia_id,
+					),
+				),
 			)
 		);
 		if ( $existing && $existing[0] instanceof WC_Order ) {
@@ -369,7 +378,7 @@ final class Requests {
 			);
 		}
 
-		$order = wc_create_order( array( 'created_via' => 'sonia' ) );
+		$order = wc_create_order( array( 'created_via' => 'soniapp' ) );
 		if ( $order instanceof WP_Error ) {
 			return self::error( 'sonia_order_failed', 500 );
 		}
@@ -411,13 +420,13 @@ final class Requests {
 
 		if ( (float) $shipping_fee > 0 ) {
 			$line = new WC_Order_Item_Shipping();
-			$line->set_method_title( __( 'Shipping', 'sonia-for-woocommerce' ) );
-			$line->set_method_id( 'sonia' );
+			$line->set_method_title( __( 'Shipping', 'soniapp-for-woocommerce' ) );
+			$line->set_method_id( 'soniapp' );
 			$line->set_total( wc_format_decimal( $shipping_fee ) );
 			$order->add_item( $line );
 		}
 
-		$order->update_meta_data( '_sonia_order_id', $sonia_id );
+		$order->update_meta_data( '_soniapp_order_id', $sonia_id );
 		$order->update_meta_data( '_wc_order_attribution_source_type', 'utm' );
 		$order->update_meta_data( '_wc_order_attribution_utm_source', 'Sonia' );
 		$order->calculate_totals( false );
@@ -431,7 +440,7 @@ final class Requests {
 		wc_reduce_stock_levels( $order->get_id() );
 
 		$order = wc_get_order( $order->get_id() );
-		$order->update_status( $status, __( 'Order created from Sonia.', 'sonia-for-woocommerce' ) );
+		$order->update_status( $status, __( 'Order created from Sonia.', 'soniapp-for-woocommerce' ) );
 
 		return array(
 			'ok'       => true,
@@ -447,7 +456,7 @@ final class Requests {
 		}
 
 		if ( 'cancelled' !== $order->get_status() ) {
-			$order->update_status( 'cancelled', __( 'Cancelled from Sonia.', 'sonia-for-woocommerce' ) );
+			$order->update_status( 'cancelled', __( 'Cancelled from Sonia.', 'soniapp-for-woocommerce' ) );
 		}
 
 		return array( 'ok' => true );

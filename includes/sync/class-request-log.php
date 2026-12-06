@@ -1,8 +1,8 @@
 <?php
 
-namespace Sonia\WooCommerce\Sync;
+namespace Soniapp\WooCommerce\Sync;
 
-use Sonia\WooCommerce\Options;
+use Soniapp\WooCommerce\Options;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -55,7 +55,7 @@ final class RequestLog {
 	}
 
 	private static function lock_key( string $request_id ): string {
-		return 'sonia_wc_lock_' . md5( $request_id );
+		return 'soniapp_lock_' . md5( $request_id );
 	}
 
 	private static function entries(): array {

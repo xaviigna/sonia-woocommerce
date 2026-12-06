@@ -1,21 +1,21 @@
 <?php
 
-namespace Sonia\WooCommerce\Admin;
+namespace Soniapp\WooCommerce\Admin;
 
-use Sonia\WooCommerce\CredentialStore;
-use Sonia\WooCommerce\RestController;
-use Sonia\WooCommerce\SoniaClient;
-use Sonia\WooCommerce\Sync\Queue;
+use Soniapp\WooCommerce\CredentialStore;
+use Soniapp\WooCommerce\RestController;
+use Soniapp\WooCommerce\SoniappClient;
+use Soniapp\WooCommerce\Sync\Queue;
 
 defined( 'ABSPATH' ) || exit;
 
 final class Actions {
 
-	const CONNECT    = 'sonia_wc_connect';
-	const TEST       = 'sonia_wc_test';
-	const DISCONNECT = 'sonia_wc_disconnect';
-	const STATUS     = 'sonia_wc_status';
-	const RETRY      = 'sonia_wc_retry_event';
+	const CONNECT    = 'soniapp_connect';
+	const TEST       = 'soniapp_test';
+	const DISCONNECT = 'soniapp_disconnect';
+	const STATUS     = 'soniapp_status';
+	const RETRY      = 'soniapp_retry_event';
 
 	public static function register(): void {
 		add_action( 'admin_post_' . self::CONNECT, array( self::class, 'connect' ) );
@@ -27,7 +27,7 @@ final class Actions {
 	}
 
 	public static function allow_sonia_host( array $hosts ): array {
-		$host = wp_parse_url( SONIA_WC_APP, PHP_URL_HOST );
+		$host = wp_parse_url( SONIAPP_APP, PHP_URL_HOST );
 		if ( $host ) {
 			$hosts[] = $host;
 		}
@@ -56,7 +56,7 @@ final class Actions {
 			'name'     => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 		);
 
-		wp_safe_redirect( SONIA_WC_APP . '/connect/woocommerce?' . http_build_query( $query, '', '&', PHP_QUERY_RFC3986 ) );
+		wp_safe_redirect( SONIAPP_APP . '/connect/woocommerce?' . http_build_query( $query, '', '&', PHP_QUERY_RFC3986 ) );
 		exit;
 	}
 
@@ -86,7 +86,7 @@ final class Actions {
 			self::back( 'not_connected' );
 		}
 
-		$result = SoniaClient::ping();
+		$result = SoniappClient::ping();
 		$ok     = $result['ok'] && ! empty( $result['data']['ok'] );
 
 		if ( $ok && isset( $result['data']['team_name'] ) && is_string( $result['data']['team_name'] ) && '' !== $result['data']['team_name'] ) {
@@ -108,7 +108,7 @@ final class Actions {
 	public static function disconnect(): void {
 		self::guard( self::DISCONNECT );
 
-		$result = CredentialStore::is_connected() ? SoniaClient::disconnect() : array( 'ok' => true );
+		$result = CredentialStore::is_connected() ? SoniappClient::disconnect() : array( 'ok' => true );
 		CredentialStore::clear_connection();
 		CredentialStore::clear_state();
 		Queue::clear();
@@ -118,14 +118,14 @@ final class Actions {
 
 	private static function guard( string $action ): void {
 		if ( ! current_user_can( SettingsPage::CAPABILITY ) ) {
-			wp_die( esc_html__( 'You do not have permission to do this.', 'sonia-for-woocommerce' ), 403 );
+			wp_die( esc_html__( 'You do not have permission to do this.', 'soniapp-for-woocommerce' ), 403 );
 		}
 
 		check_admin_referer( $action );
 	}
 
 	private static function back( string $notice ): void {
-		wp_safe_redirect( SettingsPage::url( array( 'sonia_notice' => $notice ) ) );
+		wp_safe_redirect( SettingsPage::url( array( 'soniapp_notice' => $notice ) ) );
 		exit;
 	}
 }

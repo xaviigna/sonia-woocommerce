@@ -19,7 +19,7 @@
 		return;
 	}
 
-	var form = root.querySelector('.sonia-wc__connect-form');
+	var form = root.querySelector('.soniapp__connect-form');
 	var button = root.querySelector('[data-sonia-connect-button]');
 	var live = root.querySelector('[data-sonia-connect-status]');
 	var data = root.dataset;

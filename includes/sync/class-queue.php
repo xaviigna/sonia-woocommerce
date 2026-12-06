@@ -1,10 +1,10 @@
 <?php
 
-namespace Sonia\WooCommerce\Sync;
+namespace Soniapp\WooCommerce\Sync;
 
-use Sonia\WooCommerce\CredentialStore;
-use Sonia\WooCommerce\Options;
-use Sonia\WooCommerce\SoniaClient;
+use Soniapp\WooCommerce\CredentialStore;
+use Soniapp\WooCommerce\Options;
+use Soniapp\WooCommerce\SoniappClient;
 use WC_Order;
 
 defined( 'ABSPATH' ) || exit;
@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 final class Queue {
 
 	const HOOK         = Options::SEND_HOOK;
-	const GROUP        = 'sonia';
+	const GROUP        = 'soniapp';
 	const RETRY_DELAYS = array( MINUTE_IN_SECONDS, 5 * MINUTE_IN_SECONDS, 30 * MINUTE_IN_SECONDS, 2 * HOUR_IN_SECONDS, 12 * HOUR_IN_SECONDS );
 	const FAILED_LIMIT = 50;
 	const TYPES        = array( 'product.upsert', 'product.delete', 'stock.update', 'order.upsert', 'order.delete' );
@@ -52,7 +52,7 @@ final class Queue {
 			return;
 		}
 
-		$status = SoniaClient::send_event( $event )['status'];
+		$status = SoniappClient::send_event( $event )['status'];
 
 		if ( $status >= 200 && $status < 300 ) {
 			return;
