@@ -1,10 +1,10 @@
 <?php
 
-namespace Sonia\WooCommerce;
+namespace Soniapp\WooCommerce;
 
 defined( 'ABSPATH' ) || exit;
 
-final class SoniaClient {
+final class SoniappClient {
 
 	const ENDPOINT = '/api/webhooks/woocommerce';
 	const TIMEOUT  = 10;
@@ -47,7 +47,7 @@ final class SoniaClient {
 				'headers'     => array(
 					'Content-Type'       => 'application/json',
 					'Accept'             => 'application/json',
-					'User-Agent'         => 'SoniaForWooCommerce/' . SONIA_WC_VERSION,
+					'User-Agent'         => 'SoniaForWooCommerce/' . SONIAPP_VERSION,
 					'X-Sonia-Connection' => CredentialStore::connection_id(),
 					'X-Sonia-Signature'  => Signature::header( CredentialStore::secret(), $body ),
 				),

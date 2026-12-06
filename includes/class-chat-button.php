@@ -1,12 +1,12 @@
 <?php
 
-namespace Sonia\WooCommerce;
+namespace Soniapp\WooCommerce;
 
 defined( 'ABSPATH' ) || exit;
 
 final class ChatButton {
 
-	const HANDLE = 'sonia-wc-chat-button';
+	const HANDLE = 'soniapp-chat-button';
 
 	public static function register(): void {
 		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ) );
@@ -28,7 +28,7 @@ final class ChatButton {
 			return;
 		}
 
-		wp_register_style( self::HANDLE, false, array(), SONIA_WC_VERSION );
+		wp_register_style( self::HANDLE, false, array(), SONIAPP_VERSION );
 		wp_enqueue_style( self::HANDLE );
 		wp_add_inline_style( self::HANDLE, self::css() );
 	}
@@ -46,11 +46,11 @@ final class ChatButton {
 		}
 
 		printf(
-			'<a class="sonia-wc-chat sonia-wc-chat--%1$s" style="--sonia-wc-chat-color:%2$s" href="%3$s" target="_blank" rel="noopener noreferrer" aria-label="%4$s">%5$s</a>',
+			'<a class="soniapp-chat soniapp-chat--%1$s" style="--soniapp-chat-color:%2$s" href="%3$s" target="_blank" rel="noopener noreferrer" aria-label="%4$s">%5$s</a>',
 			esc_attr( $whatsapp['position'] ),
 			esc_attr( $whatsapp['color'] ),
 			esc_url( $url ),
-			esc_attr__( 'Chat with us on WhatsApp', 'sonia-for-woocommerce' ),
+			esc_attr__( 'Chat with us on WhatsApp', 'soniapp-for-woocommerce' ),
 			wp_kses( self::icon(), Svg::allowed() )
 		);
 	}
@@ -60,7 +60,7 @@ final class ChatButton {
 			$product = wc_get_product( get_queried_object_id() );
 			if ( $product ) {
 				// phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
-				return sprintf( __( 'Hi, I am interested in %s', 'sonia-for-woocommerce' ), wp_strip_all_tags( $product->get_name() ) );
+				return sprintf( __( 'Hi, I am interested in %s', 'soniapp-for-woocommerce' ), wp_strip_all_tags( $product->get_name() ) );
 			}
 		}
 
@@ -68,7 +68,7 @@ final class ChatButton {
 			$order = self::thank_you_order();
 			if ( $order ) {
 				// phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
-				return sprintf( __( 'Hi, I am writing about my order #%s', 'sonia-for-woocommerce' ), $order->get_order_number() );
+				return sprintf( __( 'Hi, I am writing about my order #%s', 'soniapp-for-woocommerce' ), $order->get_order_number() );
 			}
 		}
 
@@ -98,13 +98,13 @@ final class ChatButton {
 	}
 
 	private static function css(): string {
-		return '.sonia-wc-chat{position:fixed;z-index:99990;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--sonia-wc-chat-color,#25D366);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.18);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}'
-			. '.sonia-wc-chat--right{right:calc(20px + env(safe-area-inset-right,0px))}'
-			. '.sonia-wc-chat--left{left:calc(20px + env(safe-area-inset-left,0px))}'
-			. '.sonia-wc-chat:hover{transform:scale(1.06);box-shadow:0 8px 24px rgba(0,0,0,.22);color:#fff}'
-			. '.sonia-wc-chat:focus-visible{outline:3px solid #4F46E5;outline-offset:3px}'
-			. '.sonia-wc-chat svg{display:block;width:30px;height:30px}'
-			. '@media (prefers-reduced-motion:reduce){.sonia-wc-chat{transition:none}.sonia-wc-chat:hover{transform:none}}'
-			. '@media print{.sonia-wc-chat{display:none!important}}';
+		return '.soniapp-chat{position:fixed;z-index:99990;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--soniapp-chat-color,#25D366);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.18);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}'
+			. '.soniapp-chat--right{right:calc(20px + env(safe-area-inset-right,0px))}'
+			. '.soniapp-chat--left{left:calc(20px + env(safe-area-inset-left,0px))}'
+			. '.soniapp-chat:hover{transform:scale(1.06);box-shadow:0 8px 24px rgba(0,0,0,.22);color:#fff}'
+			. '.soniapp-chat:focus-visible{outline:3px solid #4F46E5;outline-offset:3px}'
+			. '.soniapp-chat svg{display:block;width:30px;height:30px}'
+			. '@media (prefers-reduced-motion:reduce){.soniapp-chat{transition:none}.soniapp-chat:hover{transform:none}}'
+			. '@media print{.soniapp-chat{display:none!important}}';
 	}
 }

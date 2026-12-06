@@ -1,8 +1,8 @@
 <?php
 
-namespace Sonia\WooCommerce\Sync;
+namespace Soniapp\WooCommerce\Sync;
 
-use Sonia\WooCommerce\Checkout\SvGeo;
+use Soniapp\WooCommerce\Checkout\SvGeo;
 use WC_Order;
 use WC_Order_Item_Product;
 use WC_Product;
@@ -143,7 +143,7 @@ final class Payloads {
 			'shipping_lines'       => $shipping_lines,
 			'line_items'           => $line_items,
 			'sv'                   => SvGeo::for_order( $order ),
-			'sonia_order_id'       => '' !== (string) $order->get_meta( '_sonia_order_id' ) ? (string) $order->get_meta( '_sonia_order_id' ) : null,
+			'sonia_order_id'       => self::sonia_order_id( $order ),
 		);
 	}
 
@@ -187,6 +187,17 @@ final class Payloads {
 		}
 
 		return $attributes;
+	}
+
+	public static function sonia_order_id( WC_Order $order ): ?string {
+		foreach ( array( '_soniapp_order_id', '_sonia_order_id' ) as $key ) {
+			$value = (string) $order->get_meta( $key );
+			if ( '' !== $value ) {
+				return $value;
+			}
+		}
+
+		return null;
 	}
 
 	private static function categories( int $product_id ): array {

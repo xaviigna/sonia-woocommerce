@@ -1,6 +1,6 @@
 <?php
 
-namespace Sonia\WooCommerce;
+namespace Soniapp\WooCommerce;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -42,7 +42,7 @@ final class Config {
 	}
 
 	public static function refresh(): bool {
-		$result = SoniaClient::get_config();
+		$result = SoniappClient::get_config();
 
 		if ( ! $result['ok'] || ! isset( $result['data']['config'] ) || ! is_array( $result['data']['config'] ) ) {
 			return false;

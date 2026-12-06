@@ -1,13 +1,13 @@
 <?php
 
-namespace Sonia\WooCommerce;
+namespace Soniapp\WooCommerce;
 
 defined( 'ABSPATH' ) || exit;
 
 final class UpdateChecker {
 
 	const REPO        = 'xaviigna/sonia-woocommerce';
-	const ASSET       = 'sonia-for-woocommerce.zip';
+	const ASSET       = 'soniapp-for-woocommerce.zip';
 	const RELEASE_TTL = 6 * HOUR_IN_SECONDS;
 	const FAILURE_TTL = 30 * MINUTE_IN_SECONDS;
 	const WPORG_TTL   = DAY_IN_SECONDS;
@@ -31,8 +31,8 @@ final class UpdateChecker {
 
 		$item = (object) array(
 			'id'           => 'github.com/' . self::REPO,
-			'slug'         => SONIA_WC_SLUG,
-			'plugin'       => SONIA_WC_BASENAME,
+			'slug'         => SONIAPP_SLUG,
+			'plugin'       => SONIAPP_BASENAME,
 			'new_version'  => $release['version'],
 			'package'      => $release['package'],
 			'url'          => 'https://github.com/' . self::REPO,
@@ -40,17 +40,17 @@ final class UpdateChecker {
 			'requires_php' => '7.4',
 		);
 
-		if ( version_compare( $release['version'], SONIA_WC_VERSION, '>' ) ) {
-			$transient->response[ SONIA_WC_BASENAME ] = $item;
+		if ( version_compare( $release['version'], SONIAPP_VERSION, '>' ) ) {
+			$transient->response[ SONIAPP_BASENAME ] = $item;
 		} else {
-			$transient->no_update[ SONIA_WC_BASENAME ] = $item;
+			$transient->no_update[ SONIAPP_BASENAME ] = $item;
 		}
 
 		return $transient;
 	}
 
 	public function plugin_details( $result, $action, $args ) {
-		if ( 'plugin_information' !== $action || ! is_object( $args ) || empty( $args->slug ) || SONIA_WC_SLUG !== $args->slug || $this->is_hosted_on_wporg() ) {
+		if ( 'plugin_information' !== $action || ! is_object( $args ) || empty( $args->slug ) || SONIAPP_SLUG !== $args->slug || $this->is_hosted_on_wporg() ) {
 			return $result;
 		}
 
@@ -60,8 +60,8 @@ final class UpdateChecker {
 		}
 
 		return (object) array(
-			'name'          => 'Sonia for WooCommerce',
-			'slug'          => SONIA_WC_SLUG,
+			'name'          => 'Soniapp for WooCommerce',
+			'slug'          => SONIAPP_SLUG,
 			'version'       => $release['version'],
 			'author'        => '<a href="https://soniapp.com">Sonia</a>',
 			'homepage'      => 'https://soniapp.com',
@@ -84,14 +84,14 @@ final class UpdateChecker {
 			return 'yes' === $cached;
 		}
 
-		$response = wp_remote_get( self::WPORG_INFO . SONIA_WC_SLUG, array( 'timeout' => 10 ) );
+		$response = wp_remote_get( self::WPORG_INFO . SONIAPP_SLUG, array( 'timeout' => 10 ) );
 		if ( is_wp_error( $response ) ) {
 			set_transient( Options::WPORG_TRANSIENT, 'no', self::FAILURE_TTL );
 			return false;
 		}
 
 		$body   = json_decode( wp_remote_retrieve_body( $response ), true );
-		$listed = 200 === (int) wp_remote_retrieve_response_code( $response ) && is_array( $body ) && isset( $body['slug'] ) && SONIA_WC_SLUG === $body['slug'];
+		$listed = 200 === (int) wp_remote_retrieve_response_code( $response ) && is_array( $body ) && isset( $body['slug'] ) && SONIAPP_SLUG === $body['slug'];
 
 		set_transient( Options::WPORG_TRANSIENT, $listed ? 'yes' : 'no', self::WPORG_TTL );
 
@@ -110,7 +110,7 @@ final class UpdateChecker {
 				'timeout' => 10,
 				'headers' => array(
 					'Accept'     => 'application/vnd.github+json',
-					'User-Agent' => 'sonia-for-woocommerce',
+					'User-Agent' => 'soniapp-for-woocommerce',
 				),
 			)
 		);

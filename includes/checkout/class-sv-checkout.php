@@ -1,6 +1,6 @@
 <?php
 
-namespace Sonia\WooCommerce\Checkout;
+namespace Soniapp\WooCommerce\Checkout;
 
 use WC_Order;
 
@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class SvCheckout {
 
-	const HANDLE = 'sonia-wc-sv-checkout';
+	const HANDLE = 'soniapp-sv-checkout';
 
 	public static function register(): void {
 		add_filter( 'woocommerce_states', array( self::class, 'states' ) );
@@ -37,11 +37,11 @@ final class SvCheckout {
 			isset( $locale[ SvGeo::COUNTRY ] ) ? $locale[ SvGeo::COUNTRY ] : array(),
 			array(
 				'state' => array(
-					'label'    => __( 'Department', 'sonia-for-woocommerce' ),
+					'label'    => __( 'Department', 'soniapp-for-woocommerce' ),
 					'required' => true,
 				),
 				'city'  => array(
-					'label' => __( 'Municipality', 'sonia-for-woocommerce' ),
+					'label' => __( 'Municipality', 'soniapp-for-woocommerce' ),
 				),
 			)
 		);
@@ -61,15 +61,15 @@ final class SvCheckout {
 			return;
 		}
 
-		wp_enqueue_script( self::HANDLE, SONIA_WC_URL . 'assets/js/sv-checkout.js', array( 'jquery' ), SONIA_WC_VERSION, true );
+		wp_enqueue_script( self::HANDLE, SONIAPP_URL . 'assets/js/sv-checkout.js', array( 'jquery' ), SONIAPP_VERSION, true );
 		wp_add_inline_script(
 			self::HANDLE,
-			'window.soniaWcSv = ' . wp_json_encode(
+			'window.soniappSv = ' . wp_json_encode(
 				array(
 					'departments'    => SvGeo::departments_by_code(),
 					'municipios'     => SvGeo::geo(),
-					'placeholder'    => __( 'Select a municipality', 'sonia-for-woocommerce' ),
-					'pickDepartment' => __( 'Select a department first', 'sonia-for-woocommerce' ),
+					'placeholder'    => __( 'Select a municipality', 'soniapp-for-woocommerce' ),
+					'pickDepartment' => __( 'Select a department first', 'soniapp-for-woocommerce' ),
 				)
 			) . ';',
 			'before'

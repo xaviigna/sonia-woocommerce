@@ -1,13 +1,13 @@
 <?php
 
-namespace Sonia\WooCommerce;
+namespace Soniapp\WooCommerce;
 
-use Sonia\WooCommerce\Admin\Actions;
-use Sonia\WooCommerce\Admin\SettingsPage;
-use Sonia\WooCommerce\Checkout\BlockFields;
-use Sonia\WooCommerce\Checkout\SvCheckout;
-use Sonia\WooCommerce\Sync\Emitter;
-use Sonia\WooCommerce\Sync\Queue;
+use Soniapp\WooCommerce\Admin\Actions;
+use Soniapp\WooCommerce\Admin\SettingsPage;
+use Soniapp\WooCommerce\Checkout\BlockFields;
+use Soniapp\WooCommerce\Checkout\SvCheckout;
+use Soniapp\WooCommerce\Sync\Emitter;
+use Soniapp\WooCommerce\Sync\Queue;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -15,7 +15,7 @@ final class Plugin {
 
 	public static function allow_route_in_aios( $routes ): array {
 		$routes = is_array( $routes ) ? $routes : array();
-		foreach ( array( 'sonia', '/sonia' ) as $namespace ) {
+		foreach ( array( 'soniapp', '/soniapp' ) as $namespace ) {
 			if ( ! in_array( $namespace, $routes, true ) ) {
 				$routes[] = $namespace;
 			}
@@ -57,17 +57,17 @@ final class Plugin {
 	public static function load_translations(): void {
 		$locale = determine_locale();
 
-		if ( is_readable( WP_LANG_DIR . '/plugins/' . SONIA_WC_SLUG . '-' . $locale . '.mo' ) ) {
+		if ( is_readable( WP_LANG_DIR . '/plugins/' . SONIAPP_SLUG . '-' . $locale . '.mo' ) ) {
 			return;
 		}
 
-		$bundled = SONIA_WC_PATH . 'languages/' . SONIA_WC_SLUG . '-' . $locale . '.mo';
+		$bundled = SONIAPP_PATH . 'languages/' . SONIAPP_SLUG . '-' . $locale . '.mo';
 		if ( ! is_readable( $bundled ) && 0 === strpos( $locale, 'es_' ) ) {
-			$bundled = SONIA_WC_PATH . 'languages/' . SONIA_WC_SLUG . '-es_ES.mo';
+			$bundled = SONIAPP_PATH . 'languages/' . SONIAPP_SLUG . '-es_ES.mo';
 		}
 
 		if ( is_readable( $bundled ) ) {
-			load_textdomain( SONIA_WC_SLUG, $bundled, $locale );
+			load_textdomain( SONIAPP_SLUG, $bundled, $locale );
 		}
 	}
 
@@ -78,7 +78,7 @@ final class Plugin {
 
 		printf(
 			'<div class="notice notice-error"><p>%s</p></div>',
-			esc_html__( 'Sonia for WooCommerce needs WooCommerce to be installed and active.', 'sonia-for-woocommerce' )
+			esc_html__( 'Soniapp for WooCommerce needs WooCommerce to be installed and active.', 'soniapp-for-woocommerce' )
 		);
 	}
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace Sonia\WooCommerce\Sync;
+namespace Soniapp\WooCommerce\Sync;
 
 use Automattic\WooCommerce\Utilities\OrderUtil;
 use WC_Order;

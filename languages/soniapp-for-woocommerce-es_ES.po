@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sonia for WooCommerce 0.2.2\n"
+"Project-Id-Version: Soniapp for WooCommerce 0.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sonia-for-"
 "woocommerce\n"
 "POT-Creation-Date: 2026-12-04T21:02:18+00:00\n"
@@ -13,17 +13,17 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Domain: sonia-for-woocommerce\n"
+"X-Domain: soniapp-for-woocommerce\n"
 "X-Generator: WP-CLI 3.0.1\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
-#: sonia-for-woocommerce.php:3
-msgid "Sonia for WooCommerce"
+#: soniapp-for-woocommerce.php:3
+msgid "Soniapp for WooCommerce"
 msgstr "Sonia para WooCommerce"
 
 #. Description of the plugin
-#: sonia-for-woocommerce.php:4
+#: soniapp-for-woocommerce.php:4
 msgid ""
 "Connects your WooCommerce store to Sonia, the WhatsApp and Instagram inbox "
 "for online stores, and adds a WhatsApp chat button to your store."
@@ -32,7 +32,7 @@ msgstr ""
 "para tiendas en línea, y agrega un botón de chat de WhatsApp a tu tienda."
 
 #. Author of the plugin
-#: sonia-for-woocommerce.php:9 includes/admin/class-settings-page.php:30
+#: soniapp-for-woocommerce.php:9 includes/admin/class-settings-page.php:30
 #: includes/admin/class-settings-page.php:31
 #: includes/admin/views/settings-page.php:18
 #: includes/admin/views/settings-page.php:23
@@ -42,7 +42,7 @@ msgid "Sonia"
 msgstr "Sonia"
 
 #. Author URI of the plugin
-#: sonia-for-woocommerce.php:10
+#: soniapp-for-woocommerce.php:10
 msgid "https://soniapp.com"
 msgstr "https://soniapp.com"
 
@@ -336,7 +336,7 @@ msgid "Hi, I am writing about my order #%s"
 msgstr "Hola, escribo sobre mi pedido #%s"
 
 #: includes/class-plugin.php:70
-msgid "Sonia for WooCommerce needs WooCommerce to be installed and active."
+msgid "Soniapp for WooCommerce needs WooCommerce to be installed and active."
 msgstr ""
 "Sonia para WooCommerce necesita que WooCommerce esté instalado y activo."
 

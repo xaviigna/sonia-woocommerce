@@ -1,6 +1,6 @@
 <?php
 
-namespace Sonia\WooCommerce;
+namespace Soniapp\WooCommerce;
 
 use WC_Order;
 
@@ -8,7 +8,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class Tracking {
 
-	const META     = '_sonia_tracking';
+	const META     = '_soniapp_tracking';
+	const LEGACY   = '_sonia_tracking';
 	const COURIERS = array(
 		'xpress' => 'Xpress',
 		'c807'   => 'C807',
@@ -22,6 +23,9 @@ final class Tracking {
 
 	public static function get( WC_Order $order ): ?array {
 		$tracking = $order->get_meta( self::META );
+		if ( ! is_array( $tracking ) ) {
+			$tracking = $order->get_meta( self::LEGACY );
+		}
 
 		return is_array( $tracking ) && ! empty( $tracking['tracking_number'] ) ? $tracking : null;
 	}
@@ -48,8 +52,8 @@ final class Tracking {
 		}
 
 		add_meta_box(
-			'sonia-wc-tracking',
-			__( 'Shipping', 'sonia-for-woocommerce' ),
+			'soniapp-tracking',
+			__( 'Shipping', 'soniapp-for-woocommerce' ),
 			array( self::class, 'render_meta_box' ),
 			$screen,
 			'side',
@@ -73,7 +77,7 @@ final class Tracking {
 			return;
 		}
 
-		echo '<section class="woocommerce-sonia-tracking"><h2 class="woocommerce-column__title">' . esc_html__( 'Shipping', 'sonia-for-woocommerce' ) . '</h2>';
+		echo '<section class="woocommerce-sonia-tracking"><h2 class="woocommerce-column__title">' . esc_html__( 'Shipping', 'soniapp-for-woocommerce' ) . '</h2>';
 		self::render_rows( $tracking, false );
 		echo '</section>';
 	}
@@ -93,34 +97,34 @@ final class Tracking {
 			return;
 		}
 
-		echo '<h2>' . esc_html__( 'Shipping', 'sonia-for-woocommerce' ) . '</h2>';
+		echo '<h2>' . esc_html__( 'Shipping', 'soniapp-for-woocommerce' ) . '</h2>';
 		self::render_rows( $tracking, false );
 	}
 
 	private static function render_rows( array $tracking, bool $admin ): void {
-		echo '<p><strong>' . esc_html__( 'Courier', 'sonia-for-woocommerce' ) . ':</strong> ' . esc_html( self::courier_name( (string) $tracking['courier'] ) ) . '<br>';
-		echo '<strong>' . esc_html__( 'Tracking number', 'sonia-for-woocommerce' ) . ':</strong> ' . esc_html( (string) $tracking['tracking_number'] ) . '</p>';
+		echo '<p><strong>' . esc_html__( 'Courier', 'soniapp-for-woocommerce' ) . ':</strong> ' . esc_html( self::courier_name( (string) $tracking['courier'] ) ) . '<br>';
+		echo '<strong>' . esc_html__( 'Tracking number', 'soniapp-for-woocommerce' ) . ':</strong> ' . esc_html( (string) $tracking['tracking_number'] ) . '</p>';
 
 		if ( ! empty( $tracking['tracking_url'] ) ) {
-			echo '<p><a href="' . esc_url( $tracking['tracking_url'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Track shipment', 'sonia-for-woocommerce' ) . '</a></p>';
+			echo '<p><a href="' . esc_url( $tracking['tracking_url'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Track shipment', 'soniapp-for-woocommerce' ) . '</a></p>';
 		}
 
 		if ( $admin && ! empty( $tracking['label_url'] ) ) {
-			echo '<p><a href="' . esc_url( $tracking['label_url'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Download label', 'sonia-for-woocommerce' ) . '</a></p>';
+			echo '<p><a href="' . esc_url( $tracking['label_url'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Download label', 'soniapp-for-woocommerce' ) . '</a></p>';
 		}
 	}
 
 	private static function note( array $tracking ): string {
 		$text = sprintf(
 			// phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
-			__( 'Your order is on its way with %1$s. Tracking number: %2$s.', 'sonia-for-woocommerce' ),
+			__( 'Your order is on its way with %1$s. Tracking number: %2$s.', 'soniapp-for-woocommerce' ),
 			self::courier_name( (string) $tracking['courier'] ),
 			(string) $tracking['tracking_number']
 		);
 
 		if ( ! empty( $tracking['tracking_url'] ) ) {
 			// phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
-			$text .= ' ' . sprintf( __( 'Track it here: %s', 'sonia-for-woocommerce' ), $tracking['tracking_url'] );
+			$text .= ' ' . sprintf( __( 'Track it here: %s', 'soniapp-for-woocommerce' ), $tracking['tracking_url'] );
 		}
 
 		return $text;

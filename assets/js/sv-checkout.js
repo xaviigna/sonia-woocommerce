@@ -1,7 +1,7 @@
 (function ($) {
 	'use strict';
 
-	var data = window.soniaWcSv;
+	var data = window.soniappSv;
 	if (!$ || !data) {
 		return;
 	}
