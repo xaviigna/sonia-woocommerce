@@ -31,6 +31,12 @@ $soniapp_benefits = array(
 			</div>
 		<?php endif; ?>
 
+		<?php if ( '' !== $view['blocked'] ) : ?>
+			<div class="soniapp__notice soniapp__notice--warning" role="status">
+				<?php echo esc_html( $view['blocked'] ); ?>
+			</div>
+		<?php endif; ?>
+
 		<?php if ( ! $view['connected'] ) : ?>
 			<section
 				class="soniapp__card soniapp__connect"
