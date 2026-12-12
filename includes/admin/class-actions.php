@@ -93,7 +93,15 @@ final class Actions {
 			CredentialStore::save_team_name( sanitize_text_field( $result['data']['team_name'] ) );
 		}
 
-		self::back( $ok ? 'test_ok' : 'test_failed' );
+		if ( ! $ok ) {
+			self::back( 'test_failed' );
+		}
+
+		if ( isset( $result['data']['store_reachable'] ) && false === $result['data']['store_reachable'] ) {
+			self::back( 'test_blocked' );
+		}
+
+		self::back( 'test_ok' );
 	}
 
 	public static function retry(): void {

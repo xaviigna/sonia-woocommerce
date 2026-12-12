@@ -353,3 +353,14 @@ msgstr ""
 #: includes/sync/class-requests.php:450
 msgid "Cancelled from Sonia."
 msgstr ""
+
+#, php-format
+msgid "Sonia has not been able to reach your store for a while, so orders and stock may be out of date. A security plugin, firewall or CDN is probably blocking %s. Allow that path, then click Test connection."
+msgstr ""
+
+#, php-format
+msgid "Your store reached Sonia, but Sonia could not reach your store. A security plugin, firewall or CDN is blocking %s. Allow that path and test again."
+msgstr ""
+
+msgid "Open Sonia settings"
+msgstr ""

@@ -382,3 +382,14 @@ msgstr "Pedido creado desde Sonia."
 #: includes/sync/class-requests.php:450
 msgid "Cancelled from Sonia."
 msgstr "Cancelado desde Sonia."
+
+#, php-format
+msgid "Sonia has not been able to reach your store for a while, so orders and stock may be out of date. A security plugin, firewall or CDN is probably blocking %s. Allow that path, then click Test connection."
+msgstr "Sonia no ha podido llegar a tu tienda desde hace un tiempo, así que los pedidos y el stock pueden estar desactualizados. Lo más probable es que un plugin de seguridad, un firewall o un CDN esté bloqueando %s. Permite esa ruta y luego haz clic en Probar conexión."
+
+#, php-format
+msgid "Your store reached Sonia, but Sonia could not reach your store. A security plugin, firewall or CDN is blocking %s. Allow that path and test again."
+msgstr "Tu tienda llegó a Sonia, pero Sonia no pudo llegar a tu tienda. Un plugin de seguridad, un firewall o un CDN está bloqueando %s. Permite esa ruta y prueba de nuevo."
+
+msgid "Open Sonia settings"
+msgstr "Abrir ajustes de Sonia"

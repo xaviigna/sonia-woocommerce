@@ -7,10 +7,11 @@ defined( 'ABSPATH' ) || exit;
 final class SoniappClient {
 
 	const ENDPOINT = '/api/webhooks/woocommerce';
-	const TIMEOUT  = 10;
+	const TIMEOUT      = 10;
+	const PING_TIMEOUT = 25;
 
 	public static function ping(): array {
-		return self::send( 'ping' );
+		return self::post( array( 'type' => 'ping' ), self::PING_TIMEOUT );
 	}
 
 	public static function get_config(): array {
@@ -29,7 +30,7 @@ final class SoniappClient {
 		return self::post( array( 'type' => $type ) );
 	}
 
-	private static function post( array $payload ): array {
+	private static function post( array $payload, int $timeout = self::TIMEOUT ): array {
 		if ( ! CredentialStore::is_connected() ) {
 			return self::result( false, 0, null );
 		}
@@ -42,7 +43,7 @@ final class SoniappClient {
 		$response = wp_remote_post(
 			CredentialStore::api_url() . self::ENDPOINT,
 			array(
-				'timeout'     => self::TIMEOUT,
+				'timeout'     => $timeout,
 				'redirection' => 0,
 				'headers'     => array(
 					'Content-Type'       => 'application/json',

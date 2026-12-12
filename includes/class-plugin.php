@@ -13,23 +13,13 @@ defined( 'ABSPATH' ) || exit;
 
 final class Plugin {
 
-	public static function allow_route_in_aios( $routes ): array {
-		$routes = is_array( $routes ) ? $routes : array();
-		foreach ( array( 'soniapp', '/soniapp' ) as $namespace ) {
-			if ( ! in_array( $namespace, $routes, true ) ) {
-				$routes[] = $namespace;
-			}
-		}
-		return $routes;
-	}
-
 	public static function boot(): void {
 		if ( class_exists( UpdateChecker::class, false ) ) {
 			( new UpdateChecker() )->register();
 		}
 
 		add_action( 'init', array( self::class, 'load_translations' ) );
-		add_filter( 'aios_whitelisted_rest_routes', array( self::class, 'allow_route_in_aios' ) );
+		Reachability::register();
 
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			add_action( 'admin_notices', array( self::class, 'missing_woocommerce_notice' ) );
@@ -48,6 +38,7 @@ final class Plugin {
 
 		if ( is_admin() ) {
 			SettingsPage::register();
+			add_action( 'admin_notices', array( self::class, 'blocked_notice' ) );
 			Actions::register();
 		} else {
 			ChatButton::register();
@@ -69,6 +60,20 @@ final class Plugin {
 		if ( is_readable( $bundled ) ) {
 			load_textdomain( SONIAPP_SLUG, $bundled, $locale );
 		}
+	}
+
+	public static function blocked_notice(): void {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'plugins' ), true ) || ! current_user_can( SettingsPage::CAPABILITY ) || ! Reachability::looks_blocked() ) {
+			return;
+		}
+
+		printf(
+			'<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
+			esc_html( SettingsPage::blocked_message() ),
+			esc_url( SettingsPage::url() ),
+			esc_html__( 'Open Sonia settings', 'soniapp-for-woocommerce' )
+		);
 	}
 
 	public static function missing_woocommerce_notice(): void {

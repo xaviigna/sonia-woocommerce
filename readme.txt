@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, chat, instagram, inbox
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,11 @@ From Integrations in Soniapp. Changes reach your store right away.
 Go to WooCommerce > Soniapp and click "Disconnect". Your store forgets the connection even if Soniapp cannot be reached.
 
 == Changelog ==
+
+= 0.4.1 =
+* Test connection now also checks that Soniapp can reach your store, and says so when a security plugin, firewall or CDN blocks it.
+* Warns on the Dashboard, Plugins and Sonia pages when Soniapp has not reached the store for two days.
+* The plugin's own signed routes keep working when another plugin disables the REST API for visitors.
 
 = 0.4.0 =
 * Renamed to Soniapp for WooCommerce (slug soniapp-for-woocommerce). Settings, hooks, stored data and the REST route now use the soniapp prefix. Activating it on a store that ran the previous plugin keeps the existing connection and deactivates the previous plugin.

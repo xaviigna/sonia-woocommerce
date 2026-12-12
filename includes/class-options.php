@@ -19,6 +19,7 @@ final class Options {
 	const RELEASE_TRANSIENT = 'soniapp_latest_release';
 	const FAILED_EVENTS     = 'soniapp_failed_events';
 	const REQUEST_LOG       = 'soniapp_request_log';
+	const LAST_SEEN         = 'soniapp_last_seen_at';
 	const CRON_HOOK         = 'soniapp_daily_config_refresh';
 	const SEND_HOOK         = 'soniapp_send_event';
 
@@ -35,6 +36,7 @@ final class Options {
 			self::CONFIG_FETCHED_AT,
 			self::FAILED_EVENTS,
 			self::REQUEST_LOG,
+			self::LAST_SEEN,
 		);
 	}
 

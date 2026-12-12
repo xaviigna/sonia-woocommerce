@@ -67,6 +67,8 @@ final class RestController {
 			return self::deny( 'sonia_invalid_signature', 401 );
 		}
 
+		Reachability::seen();
+
 		return true;
 	}
 
@@ -110,6 +112,16 @@ final class RestController {
 	public static function event( WP_REST_Request $request ) {
 		$payload = self::decode( $request );
 		$type    = isset( $payload['type'] ) && is_string( $payload['type'] ) ? $payload['type'] : '';
+
+		if ( 'ping' === $type ) {
+			return new WP_REST_Response(
+				array(
+					'ok'             => true,
+					'plugin_version' => SONIAPP_VERSION,
+				),
+				200
+			);
+		}
 
 		if ( 'config.updated' === $type ) {
 			if ( ! isset( $payload['config'] ) || ! is_array( $payload['config'] ) ) {
