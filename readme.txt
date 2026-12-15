@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, chat, instagram, inbox
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.1
+Stable tag: 0.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,10 @@ From Integrations in Soniapp. Changes reach your store right away.
 Go to WooCommerce > Soniapp and click "Disconnect". Your store forgets the connection even if Soniapp cannot be reached.
 
 == Changelog ==
+
+= 0.4.2 =
+* Sends each product's stock status, so products marked "Out of stock" without stock management show as sold out in Soniapp.
+* Sends each product's page link, so Soniapp can share the exact product page with customers.
 
 = 0.4.1 =
 * Test connection now also checks that Soniapp can reach your store, and says so when a security plugin, firewall or CDN blocks it.

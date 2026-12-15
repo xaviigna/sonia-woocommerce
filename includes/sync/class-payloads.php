@@ -56,6 +56,8 @@ final class Payloads {
 			'regular_price'  => self::money( $product->get_regular_price() ),
 			'manage_stock'   => $manage,
 			'stock_quantity' => self::stock( $product ),
+			'stock_status'   => (string) $product->get_stock_status(),
+			'permalink'      => (string) get_permalink( $product->get_id() ),
 			'date_modified'  => self::date( $product->get_date_modified() ? $product->get_date_modified() : $product->get_date_created() ),
 			'variations'     => $product->is_type( 'variable' ) ? self::variations( $product ) : array(),
 		);
@@ -167,6 +169,7 @@ final class Payloads {
 				'regular_price'  => self::money( $variation->get_regular_price() ),
 				'manage_stock'   => (bool) $variation->get_manage_stock(),
 				'stock_quantity' => self::stock( $variation ),
+				'stock_status'   => (string) $variation->get_stock_status(),
 				'image'          => $image ? $image : null,
 			);
 		}
