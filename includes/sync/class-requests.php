@@ -27,9 +27,12 @@ final class Requests {
 		'product.update' => 'product_update',
 		'order.create'   => 'order_create',
 		'order.cancel'   => 'order_cancel',
+		'order.address'  => 'order_address',
 	);
 
-	const IDEMPOTENT = array( 'stock.adjust', 'product.update', 'order.create', 'order.cancel' );
+	const IDEMPOTENT = array( 'stock.adjust', 'product.update', 'order.create', 'order.cancel', 'order.address' );
+
+	const CLOSED_STATUSES = array( 'completed', 'cancelled', 'refunded' );
 
 	const ORDER_CREATE_STATUSES = array( 'processing', 'on-hold', 'completed' );
 
@@ -458,6 +461,50 @@ final class Requests {
 		if ( 'cancelled' !== $order->get_status() ) {
 			$order->update_status( 'cancelled', __( 'Cancelled from Sonia.', 'soniapp-for-woocommerce' ) );
 		}
+
+		return array( 'ok' => true );
+	}
+
+	private static function order_address( array $payload ) {
+		$order = self::order( $payload );
+		if ( $order instanceof WP_Error ) {
+			return $order;
+		}
+
+		if ( in_array( $order->get_status(), self::CLOSED_STATUSES, true ) ) {
+			return self::error( 'sonia_order_closed', 409 );
+		}
+
+		$shipping     = isset( $payload['shipping'] ) && is_array( $payload['shipping'] ) ? $payload['shipping'] : array();
+		$sv           = isset( $shipping['sv'] ) && is_array( $shipping['sv'] ) ? $shipping['sv'] : array();
+		$department   = SvGeo::department( self::text( $sv, 'department' ) );
+		$municipality = SvGeo::municipality( $department, self::text( $sv, 'municipality' ) );
+		$code         = null !== $department ? SvGeo::state_code( $department ) : null;
+		$address_1    = self::text( $shipping, 'address_1' );
+
+		if ( '' === $address_1 || null === $municipality || null === $code ) {
+			return self::error( 'sonia_invalid_address', 400 );
+		}
+
+		$order->set_shipping_address_1( $address_1 );
+		$order->set_shipping_address_2( self::text( $shipping, 'address_2' ) );
+		$order->set_shipping_city( $municipality );
+		$order->set_shipping_state( $code );
+		$order->set_shipping_country( SvGeo::COUNTRY );
+
+		$phone = self::text( $shipping, 'phone' );
+		if ( '' !== $phone && method_exists( $order, 'set_shipping_phone' ) ) {
+			$order->set_shipping_phone( $phone );
+		}
+
+		if ( '' === $order->get_shipping_first_name() && '' === $order->get_shipping_last_name() ) {
+			$order->set_shipping_first_name( $order->get_billing_first_name() );
+			$order->set_shipping_last_name( $order->get_billing_last_name() );
+		}
+
+		SvGeo::set_on_order( $order, $department, $municipality );
+		$order->save();
+		$order->add_order_note( __( 'Shipping address updated from Sonia.', 'soniapp-for-woocommerce' ) );
 
 		return array( 'ok' => true );
 	}

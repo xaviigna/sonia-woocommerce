@@ -189,6 +189,50 @@ final class SvGeo {
 		);
 	}
 
+	public static function set_on_order( WC_Order $order, string $department, ?string $municipality ): void {
+		$order->update_meta_data( self::META_DEPARTMENT, $department );
+		$order->update_meta_data( self::META_MUNICIPALITY, null !== $municipality ? $municipality : '' );
+
+		if ( null === $municipality ) {
+			return;
+		}
+
+		foreach ( array( 'shipping', 'billing' ) as $type ) {
+			if ( '' !== BlockFields::value( $order, $type ) ) {
+				$order->update_meta_data( '_wc_' . $type . '/' . BlockFields::FIELD_ID, $department . '|' . $municipality );
+			}
+		}
+	}
+
+	public static function sync_after_admin_edit( $order_id ): void {
+		$order = wc_get_order( $order_id );
+		if ( ! $order instanceof WC_Order ) {
+			return;
+		}
+
+		$address = $order->get_address( 'shipping' );
+		if ( empty( $address['address_1'] ) ) {
+			$address = $order->get_address( 'billing' );
+		}
+		if ( ! isset( $address['country'] ) || self::COUNTRY !== $address['country'] ) {
+			return;
+		}
+
+		$department = self::department( isset( $address['state'] ) ? (string) $address['state'] : '' );
+		if ( null === $department ) {
+			return;
+		}
+
+		$municipality = self::municipality( $department, isset( $address['city'] ) ? (string) $address['city'] : '' );
+		$current      = self::for_order( $order );
+		if ( $current['department'] === $department && ( null === $municipality || $current['municipality'] === $municipality ) ) {
+			return;
+		}
+
+		self::set_on_order( $order, $department, $municipality );
+		$order->save();
+	}
+
 	public static function store_on_order( WC_Order $order ): void {
 		$sv = self::derive( $order );
 

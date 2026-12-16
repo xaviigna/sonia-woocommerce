@@ -6,6 +6,7 @@ use Soniapp\WooCommerce\Admin\Actions;
 use Soniapp\WooCommerce\Admin\SettingsPage;
 use Soniapp\WooCommerce\Checkout\BlockFields;
 use Soniapp\WooCommerce\Checkout\SvCheckout;
+use Soniapp\WooCommerce\Checkout\SvGeo;
 use Soniapp\WooCommerce\Sync\Emitter;
 use Soniapp\WooCommerce\Sync\Queue;
 
@@ -35,6 +36,7 @@ final class Plugin {
 		Tracking::register();
 		SvCheckout::register();
 		BlockFields::register();
+		add_action( 'woocommerce_process_shop_order_meta', array( SvGeo::class, 'sync_after_admin_edit' ), 60 );
 
 		if ( is_admin() ) {
 			SettingsPage::register();
