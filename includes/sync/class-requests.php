@@ -475,22 +475,38 @@ final class Requests {
 			return self::error( 'sonia_order_closed', 409 );
 		}
 
-		$shipping     = isset( $payload['shipping'] ) && is_array( $payload['shipping'] ) ? $payload['shipping'] : array();
-		$sv           = isset( $shipping['sv'] ) && is_array( $shipping['sv'] ) ? $shipping['sv'] : array();
-		$department   = SvGeo::department( self::text( $sv, 'department' ) );
-		$municipality = SvGeo::municipality( $department, self::text( $sv, 'municipality' ) );
-		$code         = null !== $department ? SvGeo::state_code( $department ) : null;
-		$address_1    = self::text( $shipping, 'address_1' );
+		$shipping  = isset( $payload['shipping'] ) && is_array( $payload['shipping'] ) ? $payload['shipping'] : array();
+		$country   = strtoupper( self::text( $shipping, 'country' ) );
+		$country   = '' === $country ? SvGeo::COUNTRY : $country;
+		$address_1 = self::text( $shipping, 'address_1' );
 
-		if ( '' === $address_1 || null === $municipality || null === $code ) {
+		if ( '' === $address_1 || 1 !== preg_match( '/^[A-Z]{2}$/', $country ) ) {
 			return self::error( 'sonia_invalid_address', 400 );
+		}
+
+		$department   = null;
+		$municipality = null;
+
+		if ( SvGeo::COUNTRY === $country ) {
+			$sv           = isset( $shipping['sv'] ) && is_array( $shipping['sv'] ) ? $shipping['sv'] : array();
+			$department   = SvGeo::department( self::text( $sv, 'department' ) );
+			$municipality = SvGeo::municipality( $department, self::text( $sv, 'municipality' ) );
+			$code         = null !== $department ? SvGeo::state_code( $department ) : null;
+
+			if ( null === $municipality || null === $code ) {
+				return self::error( 'sonia_invalid_address', 400 );
+			}
+
+			$order->set_shipping_city( $municipality );
+			$order->set_shipping_state( $code );
+		} else {
+			$order->set_shipping_city( self::text( $shipping, 'city' ) );
+			$order->set_shipping_state( self::state_code( $country, self::text( $shipping, 'state' ) ) );
 		}
 
 		$order->set_shipping_address_1( $address_1 );
 		$order->set_shipping_address_2( self::text( $shipping, 'address_2' ) );
-		$order->set_shipping_city( $municipality );
-		$order->set_shipping_state( $code );
-		$order->set_shipping_country( SvGeo::COUNTRY );
+		$order->set_shipping_country( $country );
 
 		$phone = self::text( $shipping, 'phone' );
 		if ( '' !== $phone && method_exists( $order, 'set_shipping_phone' ) ) {
@@ -502,11 +518,28 @@ final class Requests {
 			$order->set_shipping_last_name( $order->get_billing_last_name() );
 		}
 
-		SvGeo::set_on_order( $order, $department, $municipality );
+		if ( null !== $department ) {
+			SvGeo::set_on_order( $order, $department, $municipality );
+		}
 		$order->save();
 		$order->add_order_note( __( 'Shipping address updated from Sonia.', 'soniapp-for-woocommerce' ) );
 
 		return array( 'ok' => true );
+	}
+
+	private static function state_code( string $country, string $state ): string {
+		$states = function_exists( 'WC' ) && WC()->countries ? WC()->countries->get_states( $country ) : array();
+		if ( ! is_array( $states ) || '' === $state || isset( $states[ $state ] ) ) {
+			return $state;
+		}
+
+		foreach ( $states as $code => $name ) {
+			if ( 0 === strcasecmp( remove_accents( (string) $name ), remove_accents( $state ) ) ) {
+				return (string) $code;
+			}
+		}
+
+		return $state;
 	}
 
 	private static function apply_shipping( WC_Order $order, array $shipping, array $customer ): void {
