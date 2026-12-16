@@ -364,3 +364,6 @@ msgstr ""
 
 msgid "Open Sonia settings"
 msgstr ""
+
+msgid "Shipping address updated from Sonia."
+msgstr ""

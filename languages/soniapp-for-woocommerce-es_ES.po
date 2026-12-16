@@ -393,3 +393,6 @@ msgstr "Tu tienda llegó a Sonia, pero Sonia no pudo llegar a tu tienda. Un plug
 
 msgid "Open Sonia settings"
 msgstr "Abrir ajustes de Sonia"
+
+msgid "Shipping address updated from Sonia."
+msgstr "Dirección de envío actualizada desde Sonia."
