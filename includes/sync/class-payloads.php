@@ -3,6 +3,7 @@
 namespace Soniapp\WooCommerce\Sync;
 
 use Soniapp\WooCommerce\Checkout\SvGeo;
+use Soniapp\WooCommerce\Fiscal\Fiscal;
 use WC_Order;
 use WC_Order_Item_Product;
 use WC_Product;
@@ -103,7 +104,7 @@ final class Payloads {
 			);
 		}
 
-		return array(
+		$payload = array(
 			'id'                   => $order->get_id(),
 			'number'               => (string) $order->get_order_number(),
 			'status'               => $order->get_status(),
@@ -147,6 +148,12 @@ final class Payloads {
 			'sv'                   => SvGeo::for_order( $order ),
 			'sonia_order_id'       => self::sonia_order_id( $order ),
 		);
+
+		$fiscal = Fiscal::for_order( $order );
+		if ( null !== $fiscal ) {
+			$payload['fiscal'] = $fiscal;
+		}
+		return $payload;
 	}
 
 	private static function variations( WC_Product $product ): array {

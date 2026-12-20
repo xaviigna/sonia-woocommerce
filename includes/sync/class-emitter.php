@@ -37,6 +37,7 @@ final class Emitter {
 		foreach ( array( 'woocommerce_new_order', 'woocommerce_update_order', 'woocommerce_order_status_changed', 'woocommerce_checkout_order_processed', 'woocommerce_store_api_checkout_order_processed', 'woocommerce_untrash_order' ) as $hook ) {
 			add_action( $hook, array( self::class, 'order_changed' ), 10, 1 );
 		}
+		add_action( 'woocommerce_order_note_added', array( self::class, 'order_note_added' ), 10, 2 );
 		foreach ( array( 'woocommerce_trash_order', 'woocommerce_before_delete_order', 'woocommerce_delete_order' ) as $hook ) {
 			add_action( $hook, array( self::class, 'order_removed' ), 10, 1 );
 		}
@@ -114,6 +115,10 @@ final class Emitter {
 			self::$orders[ $order_id ] = false;
 		}
 		self::hook_flush();
+	}
+
+	public static function order_note_added( $note_id, $order ): void {
+		self::order_changed( $order );
 	}
 
 	public static function order_removed( $order_id ): void {
