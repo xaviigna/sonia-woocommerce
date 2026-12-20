@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, chat, instagram, inbox
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.3
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,10 @@ From Integrations in Soniapp. Changes reach your store right away.
 Go to WooCommerce > Soniapp and click "Disconnect". Your store forgets the connection even if Soniapp cannot be reached.
 
 == Changelog ==
+
+= 0.5.0 =
+* Orders send the buyer's invoice request to Soniapp: consumidor final or crédito fiscal, with the fiscal data saved by the store's El Salvador checkout fields plugin.
+* Orders invoiced by Facturo send the issued DTE (número de control, código de generación) so Soniapp does not invoice them twice.
 
 = 0.4.3 =
 * Soniapp can correct an order's shipping address. The change is saved on the order with a note.
