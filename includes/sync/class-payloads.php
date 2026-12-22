@@ -111,6 +111,7 @@ final class Payloads {
 			'currency'             => $order->get_currency(),
 			'created_at'           => self::date( $order->get_date_created() ),
 			'paid_at'              => $order->get_date_paid() ? self::date( $order->get_date_paid() ) : null,
+			'date_modified'        => self::date( $order->get_date_modified() ? $order->get_date_modified() : $order->get_date_created() ),
 			'subtotal'             => self::money( $order->get_subtotal() ),
 			'shipping_total'       => self::money( $order->get_shipping_total() ),
 			'discount_total'       => self::money( $order->get_discount_total() ),
