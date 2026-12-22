@@ -86,6 +86,15 @@ final class Payloads {
 			);
 		}
 
+		$fee_lines = array();
+		foreach ( $order->get_items( 'fee' ) as $fee ) {
+			$fee_lines[] = array(
+				'id'    => $fee->get_id(),
+				'name'  => self::plain( $fee->get_name() ),
+				'total' => self::money( $fee->get_total() ),
+			);
+		}
+
 		$line_items = array();
 		foreach ( $order->get_items( 'line_item' ) as $item ) {
 			if ( ! $item instanceof WC_Order_Item_Product ) {
@@ -115,6 +124,8 @@ final class Payloads {
 			'subtotal'             => self::money( $order->get_subtotal() ),
 			'shipping_total'       => self::money( $order->get_shipping_total() ),
 			'discount_total'       => self::money( $order->get_discount_total() ),
+			'total_tax'            => self::money( $order->get_total_tax() ),
+			'prices_include_tax'   => (bool) $order->get_prices_include_tax(),
 			'total'                => self::money( $order->get_total() ),
 			'payment_method'       => (string) $order->get_payment_method(),
 			'payment_method_title' => self::plain( $order->get_payment_method_title() ),
@@ -146,6 +157,7 @@ final class Payloads {
 			),
 			'shipping_lines'       => $shipping_lines,
 			'line_items'           => $line_items,
+			'fee_lines'            => $fee_lines,
 			'sv'                   => SvGeo::for_order( $order ),
 			'sonia_order_id'       => self::sonia_order_id( $order ),
 		);
