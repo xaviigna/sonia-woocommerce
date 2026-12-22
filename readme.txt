@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, chat, instagram, inbox
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.5.1
+Stable tag: 0.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,9 @@ From Integrations in Soniapp. Changes reach your store right away.
 Go to WooCommerce > Soniapp and click "Disconnect". Your store forgets the connection even if Soniapp cannot be reached.
 
 == Changelog ==
+
+= 0.5.2 =
+* Orders send their fees, tax total and whether prices include tax, so Soniapp's invoice always adds up to the order total after fees or edits.
 
 = 0.5.1 =
 * Orders send their last modified date, so Soniapp keeps Open Factura's «Por facturar» list in the right order when an order changes.
